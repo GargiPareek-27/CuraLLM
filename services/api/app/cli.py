@@ -5,6 +5,8 @@
   python -m app.cli ingest-medlineplus --xml-file tests/fixtures/mplus_sample.xml --corpus-version 2026-01-01
   python -m app.cli search "high blood pressure"
   python -m app.cli corpus-stats
+  python -m app.cli sample-topics --n 40 --seed 20261118 --out work/topics_sample.json
+  python -m app.cli retrieval-run --queries queries.jsonl --system fts_or --k 10 --out runs/fts_or.json
 """
 import argparse
 import asyncio
@@ -142,6 +144,59 @@ def cmd_corpus_stats() -> int:
     return 0
 
 
+def cmd_sample_topics(args) -> int:
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from app.db import get_engine
+    from app.retrieval_eval import resolve_eval_path, sample_topics
+
+    try:
+        out = resolve_eval_path(args.out)
+        topics = sample_topics(get_engine(), args.n, args.seed)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    except SQLAlchemyError as error:
+        print(f"ERROR: database problem ({type(error).__name__}).", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(topics, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Wrote {len(topics)} topics to {out}")
+    return 0
+
+
+def cmd_retrieval_run(args) -> int:
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from app.db import get_engine
+    from app.retrieval_eval import SYSTEMS, resolve_eval_path, run_system
+
+    if args.system not in SYSTEMS:
+        print(f"ERROR: --system must be one of {SYSTEMS}", file=sys.stderr)
+        return 2
+    try:
+        queries_path = resolve_eval_path(args.queries)
+        out = resolve_eval_path(args.out)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    try:
+        lines = queries_path.read_text(encoding="utf-8-sig").splitlines()
+    except OSError as error:
+        print(f"ERROR: cannot read {queries_path}: {error}", file=sys.stderr)
+        return 1
+    queries = [json.loads(line) for line in lines if line.strip()]
+    try:
+        run = run_system(get_engine(), args.system, queries, args.k)
+    except SQLAlchemyError as error:
+        print(f"ERROR: database problem ({type(error).__name__}).", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Wrote {args.system} run for {len(queries)} queries to {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -162,6 +217,17 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("corpus-stats", help="Print counts and chunk-size statistics of the corpus.")
 
+    sample = sub.add_parser("sample-topics", help="Sample topics for writing benchmark questions.")
+    sample.add_argument("--n", type=int, default=40)
+    sample.add_argument("--seed", default="20261118")
+    sample.add_argument("--out", required=True)
+
+    run = sub.add_parser("retrieval-run", help="Rank documents for every benchmark query.")
+    run.add_argument("--queries", required=True)
+    run.add_argument("--system", required=True)
+    run.add_argument("--k", type=int, default=10)
+    run.add_argument("--out", required=True)
+
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
         return cmd_healthcheck()
@@ -171,6 +237,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_search(args)
     if args.command == "corpus-stats":
         return cmd_corpus_stats()
+    if args.command == "sample-topics":
+        return cmd_sample_topics(args)
+    if args.command == "retrieval-run":
+        return cmd_retrieval_run(args)
     return 2
 
 

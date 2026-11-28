@@ -1,0 +1,78 @@
+name: Retrieval benchmark tooling
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Python unit tests for the benchmark tools
+        run: python3 -m unittest discover -s ml/evaluation -t . -p "test_*.py"
+      - name: Annotation tool logic
+        run: node ml/evaluation/retrieval/annotate_core_test.js
+
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create .env with a CI-only password
+        run: |
+          cp .env.example .env
+          sed -i 's/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=ci_only_password_123456/' .env
+      - name: Make the evaluation folder writable for the container user
+        run: |
+          mkdir -p ml/evaluation/data/work
+          chmod -R a+rwx ml/evaluation/data
+      - name: Build and start the stack
+        run: docker compose up -d --build --wait
+      - name: Apply migrations and ingest the synthetic fixture
+        run: |
+          bash scripts/migrate.sh
+          docker compose exec -T api python -m app.cli ingest-medlineplus \
+            --xml-file tests/fixtures/mplus_sample.xml --corpus-version 2026-01-01
+      - name: Sample topics
+        run: |
+          docker compose exec -T api python -m app.cli sample-topics --n 3 --seed 1 --out work/topics_sample.json
+          python3 -c "import json; t = json.load(open('ml/evaluation/data/work/topics_sample.json')); assert len(t) == 3 and all(x['title'] for x in t), t"
+      - name: Run both retrieval systems on two synthetic queries
+        run: |
+          cat > ml/evaluation/data/work/ci_queries.jsonl <<'JSONL'
+          {"id":"qci1","group_id":"gci1","text":"zebra fever stripes","kind":"base","seed_topic_id":"9001","split":"dev"}
+          {"id":"qci2","group_id":"gci2","text":"my striped fever symptoms","kind":"base","seed_topic_id":"9001","split":"test"}
+          JSONL
+          cat > ml/evaluation/data/work/ci_qrels.jsonl <<'JSONL'
+          {"query_id":"qci1","doc_id":"9001","grade":2,"judged_by":"ci","judged_on":"2026-01-01"}
+          {"query_id":"qci2","doc_id":"9001","grade":2,"judged_by":"ci","judged_on":"2026-01-01"}
+          JSONL
+          docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_and --k 5 --out work/run_and.json
+          docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_or --k 5 --out work/run_or.json
+      - name: Check the runs and the evaluation report
+        run: |
+          python3 - <<'PY'
+          import json
+          run_and = json.load(open("ml/evaluation/data/work/run_and.json"))
+          run_or = json.load(open("ml/evaluation/data/work/run_or.json"))
+          assert run_and["system"] == "fts_and" and run_or["system"] == "fts_or"
+          assert run_and["queries"]["qci1"][0]["doc_id"] == "9001", run_and
+          assert "9001" in [e["doc_id"] for e in run_or["queries"]["qci2"]], run_or
+          assert run_or["corpus_version"] == "2026-01-01" and set(run_or["latency_ms"]) == {"qci1", "qci2"}
+          PY
+          python3 -m ml.evaluation.retrieval.evaluate \
+            --queries ml/evaluation/data/work/ci_queries.jsonl --qrels ml/evaluation/data/work/ci_qrels.jsonl \
+            --runs ml/evaluation/data/work/run_and.json ml/evaluation/data/work/run_or.json \
+            --out-dir /tmp/ci_results --n-boot 50
+          grep -q "| fts_or |" /tmp/ci_results/results.md
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop and clean up
+        if: always()
+        run: docker compose down -v

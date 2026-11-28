@@ -29,6 +29,8 @@ hf_token*
 /adapters/
 /runs/
 /artifacts/
+# Benchmark working files (raw exports and pools). Queries, qrels and runs are tracked.
+/ml/evaluation/data/work/
 /backups/
 /storage/
 wandb/
