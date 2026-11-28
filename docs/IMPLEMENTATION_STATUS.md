@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-11-14.
+Last updated: 2026-11-18.
 
 Legend: **VERIFIED (CI)** = ran and passed on GitHub's Linux runner. **WRITTEN** = files exist but have not been executed by the author. **PLANNED** = not started.
 
@@ -58,6 +58,17 @@ Observations, not yet analysed:
 - **A defect was found in the real data.** The v0 converter flattened HTML tables, so a blood pressure category table appeared as a run-on string of labels and numbers. Medical thresholds must stay attached to their labels. The table-aware converter fixes this; re-ingestion will rewrite the affected topics (the `updated` count shows how many).
 - For the query "high blood pressure", all of the top 3 passages came from one document. Whether the general topic page ranks lower is unknown. The retrieval benchmark (M1, M2) will measure this, along with document-level diversity.
 - The smallest chunk is 6 tokens. Tiny trailing chunks are a chunking question for the M2 ablation.
+
+## M1: CuraTrust-Retrieval benchmark (v0)
+
+| Item | State | Notes |
+|---|---|---|
+| Metrics, bootstrap CIs, agreement, splits, query builder, pooling, merge, evaluation report (`ml/evaluation/retrieval`) | WRITTEN | 31 standard-library unit tests passed in the author's sandbox, including hand-computed metric values; a CI job runs them |
+| Annotation tool (`annotate.html`) | WRITTEN | JavaScript syntax and core logic checked with Node; the page itself has not been used in a browser yet |
+| API commands `sample-topics` and `retrieval-run`, evaluation folder mount | WRITTEN | SQL not executed yet; the new CI job runs them on the fixture |
+| Benchmark questions and relevance judgments | NOT YET CREATED | about 3 hours of human work, single annotator |
+| Baseline retrieval results (`fts_and`, `fts_or`) | NOT YET MEASURED | |
+| Inter-annotator agreement | NOT AVAILABLE | no second annotator; a same-person test-retest check is planned instead |
 
 ## Known limitations
 

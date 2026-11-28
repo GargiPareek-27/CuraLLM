@@ -41,6 +41,9 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
     ports:
       - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    volumes:
+      # Development only: lets the benchmark tools exchange files with the host.
+      - ./ml/evaluation/data:/app/eval_data
     depends_on:
       postgres:
         condition: service_healthy
