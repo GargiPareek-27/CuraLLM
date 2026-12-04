@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CuraTrust annotation tool</title>
 <style>
-  :root { color-scheme: light dark; --muted: #667; --border: #bbb; --accent: #0b6bcb; }
+  :root { color-scheme: light dark; --muted: #556; --border: #bbb; --accent: #0b6bcb; }
+  @media (prefers-color-scheme: dark) { :root { --muted: #b4bac4; --border: #666; --accent: #6cb0ff; } }
   body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; line-height: 1.45; }
   h1 { font-size: 1.3rem; margin-bottom: .2rem; }
   .note { color: var(--muted); font-size: .9rem; margin-top: 0; }
@@ -30,8 +31,9 @@
 <div class="tabs"><button id="tab-write" class="active">1. Write questions</button><button id="tab-judge">2. Judge results</button></div>
 
 <section id="write" class="active">
-  <p>Load <code>topics_sample.json</code>. For each topic, write the question a worried layperson might ask whose answer is in that topic. Use everyday words, not the topic title. Skip a topic that does not suit a question.</p>
+  <p>Load <code>topics_sample.json</code>. For each topic, write the question a worried layperson might ask whose answer is in that topic. Use everyday words, not the topic title. Skip a topic that does not suit a question. Press Ctrl+Enter in a box to go to the next topic.</p>
   <input type="file" id="topics-file" accept=".json">
+  <button id="clear-write" class="nav" type="button">Clear saved questions</button>
   <div id="write-body"></div>
 </section>
 
@@ -40,6 +42,7 @@
   <p class="guide"><b>2</b> = the topic's main subject answers the question. <b>1</b> = related or partly answers it, but is not the main answer. <b>0</b> = different subject or only shares words. If you would not send a friend to this page for this question, choose 0. Keys: 0, 1, 2 to grade; Left arrow to go back; Right arrow to skip.</p>
   <label>Your name for the export: <input id="annotator" value="gargi" size="12"></label>
   <input type="file" id="pool-file" accept=".json">
+  <button id="clear-judge" class="nav" type="button">Clear saved judgments</button>
   <div id="judge-body"></div>
 </section>
 
@@ -167,6 +170,12 @@ function init() {
       base: $("w-base").value, paraphrase: $("w-para").value, seed_grade: Number($("w-grade").value)
     };
     store.set("curatrust_write_answers", write.answers);
+    const progress = $("w-progress");
+    if (progress) progress.textContent = writeProgressText();
+  }
+  function writeProgressText() {
+    const written = write.topics.filter(function (t) { const a = write.answers[String(t.external_id)]; return a && a.base && a.base.trim(); }).length;
+    return "Topic " + (write.index + 1) + " of " + write.topics.length + " (" + written + " questions written)";
   }
   function renderWrite() {
     const body = $("write-body");
@@ -174,8 +183,7 @@ function init() {
     const topic = write.topics[write.index];
     if (!topic) return;
     const saved = write.answers[String(topic.external_id)] || { base: "", paraphrase: "", seed_grade: 2 };
-    const written = write.topics.filter(function (t) { const a = write.answers[String(t.external_id)]; return a && a.base && a.base.trim(); }).length;
-    body.appendChild(el("p", { "class": "progress" }, "Topic " + (write.index + 1) + " of " + write.topics.length + " (" + written + " questions written)"));
+    body.appendChild(el("p", { id: "w-progress", "class": "progress" }, writeProgressText()));
     const card = el("div", { "class": "card" });
     const heading = el("div", { "class": "query" });
     const link = safeLink(topic.url);
@@ -197,8 +205,10 @@ function init() {
     grade.value = String(saved.seed_grade === 1 ? 1 : 2);
     body.appendChild(grade);
     const nav = el("div");
+    let nextButton = null;
     [["Previous", -1], ["Next", 1]].forEach(function (pair) {
       const button = el("button", { "class": "nav", type: "button" }, pair[0]);
+      if (pair[1] === 1) nextButton = button;
       button.onclick = function () { saveWriteAnswer(); write.index = Math.min(write.topics.length - 1, Math.max(0, write.index + pair[1])); renderWrite(); };
       nav.appendChild(button);
     });
@@ -208,9 +218,21 @@ function init() {
     body.appendChild(nav);
     base.oninput = function () { $("w-warn").textContent = copiesTitle(base.value, topic.title) ? "This repeats most of the topic title. Try plainer everyday words." : ""; saveWriteAnswer(); };
     para.oninput = saveWriteAnswer;
+    [base, para].forEach(function (box) {
+      box.onkeydown = function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); nextButton.click(); }
+      };
+    });
     grade.onchange = saveWriteAnswer;
     base.focus();
   }
+
+  $("clear-write").onclick = function () {
+    if (!confirm("Delete all saved questions in this browser? Export first if you need them.")) return;
+    write.answers = {};
+    store.set("curatrust_write_answers", {});
+    renderWrite();
+  };
 
   // --- judge mode ---
   const judge = { pool: [], grades: store.get("curatrust_judge_grades") || {}, index: 0, poolId: "" };
@@ -222,6 +244,12 @@ function init() {
       judge.index = first < 0 ? 0 : first;
       renderJudge();
     });
+  };
+  $("clear-judge").onclick = function () {
+    if (!confirm("Delete all saved judgments in this browser? Export first if you need them.")) return;
+    judge.grades = {};
+    store.set("curatrust_judge_grades", {});
+    renderJudge();
   };
   function setGrade(value) {
     const item = judge.pool[judge.index];
@@ -241,6 +269,7 @@ function init() {
     body.appendChild(el("p", { "class": "progress" }, "Pair " + (judge.index + 1) + " of " + judge.pool.length + " (" + done + " judged)" + (item.pass === 2 ? " - second pass" : "")));
     const card = el("div", { "class": "card" });
     card.appendChild(el("div", { "class": "query" }, "Question: " + item.query_text));
+    if (item.also_phrased && item.also_phrased.length) card.appendChild(el("p", { "class": "snippet" }, "Also asked as: " + item.also_phrased.join(" / ")));
     const titleLine = el("p");
     const link = safeLink(item.url);
     if (link) titleLine.appendChild(el("a", { href: link, target: "_blank", rel: "noopener noreferrer" }, item.title));

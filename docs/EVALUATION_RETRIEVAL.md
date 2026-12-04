@@ -8,6 +8,8 @@ Purpose: a fixed yardstick for retrieval, built **before** choosing a retrieval 
 - **Small.** About 40 questions (about 60 with paraphrases) gives wide confidence intervals. Differences between systems will often be inconclusive, and the report says so.
 - **Questions are written from documents** (each starts from a sampled topic), which makes them easier than real user questions and biases toward lexical overlap. The writing rules try to limit this.
 - **Pooled judging from two lexical systems** (`fts_and`, `fts_or`). Documents that a future dense or hybrid system finds will be unjudged and counted as not relevant until the pool is extended. `make_pool` only asks for pairs not yet judged, so extending is cheap. The report shows how much of each top 10 was judged.
+- **Who wrote the questions matters.** If an AI assistant drafted any of them, say so here before reporting results; drafted questions tend to be tidier and easier than real patient messages.
+- **Each information need is judged once.** A base question and its paraphrases are one group; the paraphrases inherit the labels, so they are not independent evidence.
 - MedlinePlus only, English only, US-centric consumer text.
 
 ## Grades
@@ -29,7 +31,7 @@ If you would not send a friend to this page for this question, choose 0. Judge t
 | Step | Time |
 |---|---|
 | Write 40 questions (about 20 paraphrases) | 60 min |
-| Judge the pool (about 200 pairs) | 60 min |
+| Judge the pool (at most 6 pairs per question, about 240) | 60 min |
 | Re-judge 20% after at least 3 days | 15 min |
 | Commands, checks, reading the report | 30 min |
 
@@ -61,13 +63,13 @@ docker compose exec api python -m app.cli retrieval-run --queries queries.jsonl 
 5. Build the judging pool:
 
 ```
-python -m ml.evaluation.retrieval.make_pool --queries ml\evaluation\data\queries.jsonl --qrels ml\evaluation\data\qrels.jsonl --runs ml\evaluation\data\runs\fts_and.json ml\evaluation\data\runs\fts_or.json --per-system 4 --out ml\evaluation\data\work\pool.json
+python -m ml.evaluation.retrieval.make_pool --queries ml\evaluation\data\queries.jsonl --qrels ml\evaluation\data\qrels.jsonl --runs ml\evaluation\data\runs\fts_and.json ml\evaluation\data\runs\fts_or.json --per-system 3 --max-per-group 6 --out ml\evaluation\data\work\pool.json
 ```
 
 6. In the tool, open **Judge results**, load `pool.json`, press 0, 1 or 2 for each pair, then **Export judgments.json** into `ml\evaluation\data\work\`. Merge:
 
 ```
-python -m ml.evaluation.retrieval.merge_judgments --judgments ml\evaluation\data\work\judgments.json --qrels ml\evaluation\data\qrels.jsonl
+python -m ml.evaluation.retrieval.merge_judgments --judgments ml\evaluation\data\work\judgments.json --qrels ml\evaluation\data\qrels.jsonl --queries ml\evaluation\data\queries.jsonl
 ```
 
 7. Baseline report:

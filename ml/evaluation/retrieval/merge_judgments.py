@@ -1,7 +1,8 @@
 """Merge exported judgments into qrels.jsonl and compute test-retest agreement.
 
   python -m ml.evaluation.retrieval.merge_judgments --judgments judgments.json --qrels qrels.jsonl
-First-pass judgments are appended to qrels. Second-pass (retest) judgments are never merged;
+First-pass judgments are appended to qrels, and (with --queries) copied to the paraphrases of the same
+group, marked "inherited_from". Second-pass (retest) judgments are never merged;
 they are compared with the first pass. That is agreement of ONE annotator with themselves, not
 independent inter-annotator agreement.
 """
@@ -15,10 +16,16 @@ from ml.evaluation.retrieval import agreement
 from ml.evaluation.retrieval import benchmark as bm
 
 
-def merge(qrels, judgments, annotator, today=None):
-    """Return (new_rows, retest_pairs, problems)."""
+def merge(qrels, judgments, annotator, today=None, queries=None):
+    """Return (new_rows, retest_pairs, problems). With `queries`, base-query judgments also apply to paraphrases."""
     today = today or date.today().isoformat()
     existing = {(row["query_id"], row["doc_id"]): row for row in qrels}
+    others = {}
+    for query in queries or []:
+        if query["kind"] == "base":
+            others[query["id"]] = [
+                q["id"] for q in queries if q["group_id"] == query["group_id"] and q["id"] != query["id"]
+            ]
     new_rows, retest_pairs, problems = [], [], []
     latest = {}
     for item in judgments:
@@ -37,6 +44,11 @@ def merge(qrels, judgments, annotator, today=None):
                    "judged_by": annotator, "judged_on": today}
             existing[key] = row
             new_rows.append(row)
+            for other in others.get(query_id, []):
+                if (other, doc_id) not in existing:
+                    inherited = dict(row, query_id=other, inherited_from=query_id)
+                    existing[(other, doc_id)] = inherited
+                    new_rows.append(inherited)
         else:
             if key not in existing:
                 problems.append(f"{query_id}/{doc_id}: retest without a first-pass judgment")
@@ -66,18 +78,21 @@ def main(argv=None):
     parser.add_argument("--judgments", required=True)
     parser.add_argument("--qrels", required=True)
     parser.add_argument("--annotator", default="gargi")
+    parser.add_argument("--queries", help="queries.jsonl; lets paraphrases inherit their base question's judgments")
     parser.add_argument("--agreement-out")
     args = parser.parse_args(argv)
 
     payload = json.loads(Path(args.judgments).read_text(encoding="utf-8-sig"))
     judgments = payload["judgments"] if isinstance(payload, dict) else payload
     qrels = bm.read_jsonl(args.qrels)
-    new_rows, retest_pairs, problems = merge(qrels, judgments, args.annotator)
+    queries = bm.read_jsonl(args.queries) if args.queries else None
+    new_rows, retest_pairs, problems = merge(qrels, judgments, args.annotator, queries=queries)
     for message in problems:
         print(f"WARNING: {message}", file=sys.stderr)
     if new_rows:
         bm.write_jsonl(args.qrels, qrels + new_rows)
-    print(f"Added {len(new_rows)} judgments; {len(retest_pairs)} retest pairs compared.")
+    inherited = sum(1 for row in new_rows if "inherited_from" in row)
+    print(f"Added {len(new_rows)} judgments ({inherited} inherited by paraphrases); {len(retest_pairs)} retest pairs compared.")
     report = agreement_report(retest_pairs)
     if report:
         print(json.dumps(report, indent=2))

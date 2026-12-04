@@ -55,11 +55,13 @@ class PipelineTests(unittest.TestCase):
         order2 = {q["id"]: ["8", q["seed_topic_id"], "5"] for q in self.queries}
         return [fake_run("sys_a", order), fake_run("sys_b", order2)]
 
-    def test_pool_skips_judged_pairs_and_hides_systems(self):
+    def test_pool_is_per_information_need_and_hides_systems(self):
         pool = make_pool.build_pool(self.queries, self.qrels, self._runs(), per_system=3, seed=1)
         judged = {(r["query_id"], r["doc_id"]) for r in self.qrels}
         self.assertTrue(pool)
         self.assertTrue(all((p["query_id"], p["doc_id"]) not in judged for p in pool))
+        self.assertTrue(all(p["query_id"].endswith("a") for p in pool))  # only base questions are judged
+        self.assertTrue(all(p["also_phrased"] for p in pool))  # the paraphrase is shown as context
         self.assertTrue(all("system" not in p and "score" not in p for p in pool))
         self.assertEqual(pool, make_pool.build_pool(self.queries, self.qrels, self._runs(), per_system=3, seed=1))
         order = [p["query_id"] for p in pool]
@@ -71,20 +73,37 @@ class PipelineTests(unittest.TestCase):
                 seen.add(query_id)
                 last = query_id
 
-    def test_merge_and_retest_agreement(self):
+    def test_pool_cap_keeps_the_best_ranked_documents(self):
+        pool = make_pool.build_pool(self.queries, self.qrels, self._runs(), per_system=3, max_per_group=2, seed=1)
+        by_query = {}
+        for item in pool:
+            by_query.setdefault(item["query_id"], set()).add(item["doc_id"])
+        for query_id, docs in by_query.items():
+            seed_doc = next(q["seed_topic_id"] for q in self.queries if q["id"] == query_id)
+            # "8" is ranked first by one system; the next best are "5" and "7" (a tie, broken by id),
+            # and the writer's seed topic is already judged so it is never pooled.
+            self.assertEqual(docs, {"8", sorted({"5", "7"} - {seed_doc})[0]}, (query_id, docs))
+
+    def test_merge_inherits_labels_for_paraphrases_and_retest_skips_them(self):
         runs = self._runs()
         pool = make_pool.build_pool(self.queries, self.qrels, runs, per_system=3, seed=1)
         first_pass = [{"query_id": p["query_id"], "doc_id": p["doc_id"], "grade": i % 3, "pass": 1}
                       for i, p in enumerate(pool)]
-        rows, pairs, problems = merge_judgments.merge(self.qrels, first_pass, "tester", "2026-11-18")
-        self.assertEqual((len(rows), pairs, problems), (len(pool), [], []))
+        rows, pairs, problems = merge_judgments.merge(self.qrels, first_pass, "tester", "2026-11-18", queries=self.queries)
+        self.assertEqual((pairs, problems), ([], []))
+        self.assertEqual(len(rows), 2 * len(pool))
+        inherited = [r for r in rows if "inherited_from" in r]
+        self.assertEqual(len(inherited), len(pool))
+        self.assertTrue(all(r["query_id"].endswith("b") and r["inherited_from"].endswith("a") for r in inherited))
         merged = self.qrels + rows
+        self.assertEqual(bm.validate(self.queries, merged), [])
         retest_pool = make_pool.build_retest(self.queries, merged, runs, 0.5, seed=2, annotator="tester")
         self.assertTrue(retest_pool and all(item["pass"] == 2 for item in retest_pool))
+        self.assertTrue(all(item["query_id"].endswith("a") for item in retest_pool))
         self.assertTrue(all(not item["doc_id"] == next(q["seed_topic_id"] for q in self.queries if q["id"] == item["query_id"])
                             for item in retest_pool))  # writer seeds are never retested
         second_pass = [{"query_id": p["query_id"], "doc_id": p["doc_id"], "grade": 0, "pass": 2} for p in retest_pool]
-        rows2, pairs2, problems2 = merge_judgments.merge(merged, second_pass, "tester", "2026-11-19")
+        rows2, pairs2, problems2 = merge_judgments.merge(merged, second_pass, "tester", "2026-11-19", queries=self.queries)
         self.assertEqual(rows2, [])
         self.assertEqual(len(pairs2), len(retest_pool))
         report = merge_judgments.agreement_report(pairs2)
