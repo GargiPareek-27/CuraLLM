@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-11-18.
+Last updated: 2026-12-05.
 
 Legend: **VERIFIED (CI)** = ran and passed on GitHub's Linux runner. **WRITTEN** = files exist but have not been executed by the author. **PLANNED** = not started.
 
@@ -66,12 +66,13 @@ Observations, not yet analysed:
 | Metrics, bootstrap CIs, agreement, splits, query builder, pooling, merge, evaluation report (`ml/evaluation/retrieval`) | WRITTEN | 31 standard-library unit tests passed in the author's sandbox, including hand-computed metric values; a CI job runs them |
 | Annotation tool (`annotate.html`) | WRITTEN | JavaScript syntax and core logic checked with Node; the page itself has not been used in a browser yet |
 | API commands `sample-topics` and `retrieval-run`, evaluation folder mount | WRITTEN | SQL not executed yet; the new CI job runs them on the fixture |
-| Benchmark questions and relevance judgments | NOT YET CREATED | about 3 hours of human work, single annotator |
-| Baseline retrieval results (`fts_and`, `fts_or`) | NOT YET MEASURED | |
-| Inter-annotator agreement | NOT AVAILABLE | no second annotator; a same-person test-retest check is planned instead |
+| Benchmark questions and relevance judgments | CREATED (v0, single annotator) | 40 information needs, 60 queries, 156 pooled judgments plus 96 copied to paraphrases |
+| Baseline retrieval results (`fts_and`, `fts_or`) | MEASURED (v0) | `docs/RESULTS_RETRIEVAL.md`: `fts_or` nDCG@10 0.554 [0.464, 0.636] against `fts_and` 0.074 [0.031, 0.126]; wide intervals, pooled judging |
+| Inter-annotator agreement | NOT AVAILABLE | no second annotator; a same-person test-retest check on 20% of pairs is due at least 3 days after judging |
 
 ## Known limitations
 
+- The `/api/v1/search` endpoint requires every query word to match; on the v0 benchmark that returned nothing for 46 of 60 questions.
 - Search is keyword-only (PostgreSQL full text). There are no embeddings, no reranking and no hybrid retrieval yet, and the chat endpoint does not use retrieval yet.
 - Chunk token counts are a heuristic (about 1.3 tokens per word) until an embedding model is chosen.
 - Only the latest version of each topic is kept; the ingestion run log records what each run did.
@@ -97,4 +98,4 @@ Observations, not yet analysed:
 
 ## Next concrete task
 
-Run the fixture ingestion locally, then ingest the real MedlinePlus file, record the counts here, and add embeddings and hybrid retrieval.
+Re-judge 20% of the pooled pairs at least 3 days after judging and report the test-retest agreement. Then M2: add BM25, dense and hybrid retrieval, judge their new documents, and compare them on the benchmark.

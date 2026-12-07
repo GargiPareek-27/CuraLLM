@@ -1,0 +1,648 @@
+{
+ "system": "fts_and",
+ "k": 10,
+ "corpus_version": "2026-11-12",
+ "generated_utc": "2026-12-05T04:26:21+00:00",
+ "queries": {
+  "q001a": [],
+  "q001b": [
+   {
+    "doc_id": "6290",
+    "title": "E-Cigarettes",
+    "url": "https://medlineplus.gov/ecigarettes.html",
+    "meta_desc": "Smoking e-cigarettes, or vaping, may not be as safe as you might think. An e-cigarette contains nicotine which is harmful to your health. Learn more.",
+    "snippet": "E-cigarettes, or electronic cigarettes, are battery-operated smoking devices. They often look like cigarettes, but work differently. Using an e-cigarette is called vaping. The user puffs on the mouthpiece of a cartridge. This causes a vaporizer to heat the liquid inside the cartridge. The liquid con",
+    "score": 0.017094018
+   }
+  ],
+  "q002a": [],
+  "q003a": [
+   {
+    "doc_id": "4242",
+    "title": "Autonomic Nervous System Disorders",
+    "url": "https://medlineplus.gov/autonomicnervoussystemdisorders.html",
+    "meta_desc": "Dysautonomia is a disorder of the autonomic nervous system, which controls functions such as breathing and heartbeat. Read more about these disorders.",
+    "snippet": "Your autonomic nervous system is the part of your nervous system that controls involuntary actions, such as the beating of your heart and the widening or narrowing of your blood vessels. When something goes wrong in this system, it can cause serious problems, including: - Blood pressure problems - H",
+    "score": 0.04130943
+   },
+   {
+    "doc_id": "6016",
+    "title": "Respiratory Failure",
+    "url": "https://medlineplus.gov/respiratoryfailure.html",
+    "meta_desc": "Respiratory failure happens when not enough oxygen passes from your lungs to your blood. Lung diseases can cause respiratory failure. Read more.",
+    "snippet": "What is respiratory failure? Respiratory failure is a condition in which your blood doesn't have enough oxygen or has too much carbon dioxide. Sometimes you can have both problems. When you breathe, your lungs take in oxygen. The oxygen passes into your blood, which carries it to your organs. Your o",
+    "score": 0.010989011
+   },
+   {
+    "doc_id": "5980",
+    "title": "Pulmonary Rehabilitation",
+    "url": "https://medlineplus.gov/pulmonaryrehabilitation.html",
+    "meta_desc": "Pulmonary Rehabilitation is a medically supervised program to help people with chronic breathing problems, like COPD or cystic fibrosis. Learn more.",
+    "snippet": "What is pulmonary rehabilitation? Pulmonary rehabilitation, also known as pulmonary rehab or PR, is a program for people who have chronic (ongoing) breathing problems. It can help improve your ability to function and quality of life. PR does not replace your medical treatment. Instead, you use them ",
+    "score": 0.007949126
+   },
+   {
+    "doc_id": "7407",
+    "title": "How to Improve Mental Health",
+    "url": "https://medlineplus.gov/howtoimprovementalhealth.html",
+    "meta_desc": "Your mental health affects all parts of your life. Learn how to improve your mental health through positive thinking, relaxation techniques, and gratitude.",
+    "snippet": "- Developing a sense of meaning and purpose in life, which could be through your job, volunteering, learning new skills, or exploring your spirituality. Having a sense of purpose supports long-term emotional health. - Developing coping skills, which are methods you use to deal with stressful situati",
+    "score": 0.0050377836
+   },
+   {
+    "doc_id": "6521",
+    "title": "Reflux in Children",
+    "url": "https://medlineplus.gov/refluxinchildren.html",
+    "meta_desc": "Kids can get reflux and GERD, which happen when stomach contents leak back up. Learn the difference between the two, and the symptoms and treatments.",
+    "snippet": "What are the symptoms of reflux and GERD in children? Symptoms may vary by age. Some children might not even notice reflux, while others may taste food or stomach acid in the back of their mouth. In children, GERD can cause: - Heartburn, a burning feeling in the chest or throat (more common in older",
+    "score": 0.004854369
+   },
+   {
+    "doc_id": "5628",
+    "title": "Aspergillosis",
+    "url": "https://medlineplus.gov/aspergillosis.html",
+    "meta_desc": "Find out about symptoms, tests, and treatment of aspergillosis, a disease caused by a fungus. ",
+    "snippet": "Aspergillosis is a disease caused by a fungus (or mold) called Aspergillus. The fungus is very common in both indoors and outdoors. Most people breathe in the spores of the fungus every day without being affected. But some people get the disease. It usually occurs in people with lung diseases or wea",
+    "score": 0.00390625
+   }
+  ],
+  "q003b": [],
+  "q004a": [],
+  "q005a": [],
+  "q005b": [],
+  "q006a": [],
+  "q007a": [
+   {
+    "doc_id": "4935",
+    "title": "Diabetes Medicines",
+    "url": "https://medlineplus.gov/diabetesmedicines.html",
+    "meta_desc": "Diabetes medicines can help to control your Diabetes. The right medicines depend on factors such as the type of Diabetes you have.",
+    "snippet": "What is diabetes? Diabetes is a disease in which your blood glucose, or blood sugar, levels are too high. Glucose comes from the foods you eat. The cells of your body need glucose for energy. A hormone called insulin helps the glucose get into your cells. With type 1 diabetes, your body does not mak",
+    "score": 0.46830267
+   },
+   {
+    "doc_id": "180",
+    "title": "Cerebral Palsy",
+    "url": "https://medlineplus.gov/cerebralpalsy.html",
+    "meta_desc": "Cerebral palsy, CP happens when areas of the brain that control movement and posture do not develop correctly or get damaged. Treatment can improve.",
+    "snippet": "There is no cure for CP, but treatment can improve the lives of those who have it. It is important to begin a treatment program as early as possible. A team of health professionals will work with you and your child to develop a treatment plan. Common treatments include: - Medicines - Surgery - Assis",
+    "score": 0.375
+   },
+   {
+    "doc_id": "4643",
+    "title": "Gallstones",
+    "url": "https://medlineplus.gov/gallstones.html",
+    "meta_desc": "Gallstones (Cholelithiasis) form when substances in bile harden. Stones that block bile ducts can cause gallbladder attacks. Find out who is at risk.",
+    "snippet": "Gallstones are most common among older adults, women, overweight people, Native Americans and Mexican Americans. Gallstones are often found during imaging tests for other health conditions. If you do not have symptoms, you usually do not need treatment. The most common treatment is removal of the ga",
+    "score": 0.3529412
+   },
+   {
+    "doc_id": "257",
+    "title": "Fractures",
+    "url": "https://medlineplus.gov/fractures.html",
+    "meta_desc": "A fracture is a partial or complete break in the bone. There are different causes and types of fractures. Symptoms include intense pain, swelling and bruising.",
+    "snippet": "What are the treatments for fractures? The most common treatment for a fracture is for you to wear a cast or a splint. This will keep your bone from moving while it heals. How long you need to wear it will depend on the type of fracture and which bone is affected. But it's often for several weeks. Y",
+    "score": 0.32432434
+   },
+   {
+    "doc_id": "306",
+    "title": "Learning Disabilities",
+    "url": "https://medlineplus.gov/learningdisabilities.html",
+    "meta_desc": "Learning disabilities affect how people understand, remember and respond to information. Learn more on how to identify and cope with  learning disabilities.",
+    "snippet": "What are the treatments for learning disabilities? The most common treatment for learning disabilities is special education. A teacher or other learning specialist can help your child learn skills by building on their strengths and finding ways to make up for their weaknesses. They may suggest ways ",
+    "score": 0.3181818
+   },
+   {
+    "doc_id": "3069",
+    "title": "Tooth Disorders",
+    "url": "https://medlineplus.gov/toothdisorders.html",
+    "meta_desc": "There are a variety of problems associated with tooth disorders such as cavities and infections. Uncover the related symptoms, such as a toothache.",
+    "snippet": "What causes tooth disorders? The causes of tooth disorders varies, depending on the problem. Sometimes the cause is not taking good care of your teeth. In other cases, you may have been born with the problem or the cause is an accident. What are the symptoms of tooth disorders? The symptoms can vary",
+    "score": 0.31754875
+   },
+   {
+    "doc_id": "42",
+    "title": "Glaucoma",
+    "url": "https://medlineplus.gov/glaucoma.html",
+    "meta_desc": "Glaucoma is a group of eye diseases that can damage the optic nerve and cause vision loss and blindness. A comprehensive eye exam can tell if you have glaucoma.",
+    "snippet": "If you're at higher risk for glaucoma, you should get comprehensive eye exams every one to two years. You're at higher risk if you: - Are Black or African American and over age 40 - Are over age 60, especially if you're Hispanic or Latino - Have a family history of glaucoma You're also at higher ris",
+    "score": 0.30769232
+   },
+   {
+    "doc_id": "449",
+    "title": "Uterine Cancer",
+    "url": "https://medlineplus.gov/uterinecancer.html",
+    "meta_desc": "Uterine cancer is a cancer that forms in tissues of the uterus. It is more likely to happen after menopause. There are things you can do that may help lower your risk.",
+    "snippet": "Less common symptoms may include urinating (peeing) often, having trouble urinating, or pain during sexual intercourse. How is uterine cancer diagnosed? If you have symptoms of uterine cancer, your health care provider may: - Ask about your medical history and family health history - Do a pelvic exa",
+    "score": 0.29972938
+   },
+   {
+    "doc_id": "313",
+    "title": "Macular Degeneration",
+    "url": "https://medlineplus.gov/maculardegeneration.html",
+    "meta_desc": "Macular degeneration, or age-related macular degeneration (AMD), is the leading cause of vision loss in older adults. Learn about the types and what might help.",
+    "snippet": "What are the treatments for macular degeneration? Treatment depends on the type and stage of AMD: - Dry AMD. Certain vitamins and minerals may help slow intermediate dry AMD from getting worse, but it does not restore lost vision. - Wet AMD. Medicines injected into the eye are the most common treatm",
+    "score": 0.29065743
+   },
+   {
+    "doc_id": "1237",
+    "title": "Pheochromocytoma",
+    "url": "https://medlineplus.gov/pheochromocytoma.html",
+    "meta_desc": "Pheochromocytoma is a rare tumor. Pheochromocytomas often cause the adrenal gland to make too many hormones. This can lead to high blood pressure.",
+    "snippet": "Pheochromocytoma is a rare tumor that usually starts in the cells of one of your adrenal glands. Although they are usually benign, pheochromocytomas often cause the adrenal gland to make too many hormones. This can lead to high blood pressure and cause symptoms such as : - Headaches - Sweating - Pou",
+    "score": 0.2857143
+   }
+  ],
+  "q007b": [
+   {
+    "doc_id": "5400",
+    "title": "Atherosclerosis",
+    "url": "https://medlineplus.gov/atherosclerosis.html",
+    "meta_desc": "Atherosclerosis is hardening and narrowing of the arteries caused by the buildup of a fatty substance called plaque. Learn about the risks and prevention.",
+    "snippet": "What is atherosclerosis? Atherosclerosis is a condition in which plaque builds up inside your arteries. Plaque is a sticky substance made up of cholesterol, fat, blood cells, calcium, and other substances found in the blood. Over time, plaque hardens and causes your arteries to narrow. That limits t",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "946",
+    "title": "Refractive Errors",
+    "url": "https://medlineplus.gov/refractiveerrors.html",
+    "meta_desc": "Are you nearsighted, farsighted, or have astigmatism? That's a refractive error, caused by an irregular-shaped cornea or lens. Learn how it's treated.",
+    "snippet": "What are refractive errors? The cornea and lens of your eye bend (refract) light rays to focus them on the retina. Refractive errors happen when the shape of your eye prevents light from focusing correctly on the retina. This causes blurry vision. Changes in the eye's shape affect how light rays ben",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "1114",
+    "title": "Managed Care",
+    "url": "https://medlineplus.gov/managedcare.html",
+    "meta_desc": "Managed care plans are a type of health insurance. Plans that restrict your choices usually cost less. Flexible plans may cost more. Learn more.",
+    "snippet": "Managed care plans are a type of health insurance. They have contracts with health care providers and medical facilities to provide care for members at reduced costs. These providers make up the plan's network. How much of your care the plan will pay for depends on the network's rules. Plans that re",
+    "score": 0.074074075
+   }
+  ],
+  "q008a": [],
+  "q009a": [],
+  "q009b": [],
+  "q010a": [
+   {
+    "doc_id": "3781",
+    "title": "Child Sexual Abuse",
+    "url": "https://medlineplus.gov/childsexualabuse.html",
+    "meta_desc": "Sexual abuse is one form of child abuse.  It includes a wide range of actions between a child and an adult or older child. Learn the facts.",
+    "snippet": "Sexual abuse is one form of child abuse. It includes a wide range of actions between a child and an adult or older child. Often these involve body contact, but not always. Exposing one's genitals to children or pressuring them for sex is sexual abuse. Using a child for pornography is also sexual abu",
+    "score": 0.11764706
+   },
+   {
+    "doc_id": "36",
+    "title": "Nutrition",
+    "url": "https://medlineplus.gov/nutrition.html",
+    "meta_desc": "Food provides the energy and nutrients you need to be healthy. It is important to eat a variety of foods to get all the nutrients you need. Learn more.",
+    "snippet": "What is nutrition? Good nutrition means choosing foods and drinks that support your health. It involves regularly eating healthy foods that give your body the energy and nutrients it needs every day. Nutrients include proteins, carbohydrates, fats, vitamins, minerals, and water. Healthy eating can l",
+    "score": 0.0066225166
+   }
+  ],
+  "q011a": [],
+  "q011b": [],
+  "q012a": [],
+  "q013a": [
+   {
+    "doc_id": "6",
+    "title": "Prenatal Care",
+    "url": "https://medlineplus.gov/prenatalcare.html",
+    "meta_desc": "Getting the right prenatal care is important for a healthy pregnancy. Learn what exams or tests you need so you can the most out of your appointments.",
+    "snippet": "Your first prenatal visit may take a little longer. Your provider will most likely: - Ask about your health history, including prior pregnancies - Ask about your family's health history - Discuss any health conditions and risk factors that could affect you or your fetus - Do a complete physical exam",
+    "score": 0.6666667
+   },
+   {
+    "doc_id": "6382",
+    "title": "Kidney Tests",
+    "url": "https://medlineplus.gov/kidneytests.html",
+    "meta_desc": "Your kidneys filter and clean your blood. Read about the blood, urine, and imaging tests that doctors use to diagnose and monitor kidney diseases.",
+    "snippet": "Specific kidney tests include: - Glomerular filtration rate (GFR) - one of the most common blood tests to check for chronic kidney disease. It tells how well your kidneys are filtering. - Creatinine blood and urine tests - check the levels of creatinine, a waste product that your kidneys remove from",
+    "score": 0.6666667
+   },
+   {
+    "doc_id": "4318",
+    "title": "Cushing Syndrome",
+    "url": "https://medlineplus.gov/cushingsyndrome.html",
+    "meta_desc": "Cushing syndrome is a rare hormonal disorder caused by high levels of cortisol in the body over a long time. Learn about the types, causes, and treatments.",
+    "snippet": "Cushing syndrome can be hard to diagnose because many of the symptoms are like other conditions. To find out if you have Cushing syndrome, your health care provider will: - Ask about your health history. This includes asking whether you take any glucocorticoids (pills, shots, inhalers, or creams). -",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "515",
+    "title": "Miscarriage",
+    "url": "https://medlineplus.gov/miscarriage.html",
+    "meta_desc": "A miscarriage is the loss of a pregnancy during the first 13 weeks of pregnancy. Read about symptoms and how to cope if you've suffered a miscarriage.",
+    "snippet": "What are the signs of a miscarriage? The signs of a miscarriage may be different for everyone and can vary based on how far along you are in your pregnancy. Signs of a miscarriage can include: - Vaginal spotting or bleeding with or without pain. Some women may have some spotting in early pregnancy a",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "5649",
+    "title": "Bed Bugs",
+    "url": "https://medlineplus.gov/bedbugs.html",
+    "meta_desc": "Bed bugs - ugh! Also known as bedbugs, these critters bite and can make you itchy. Discover how to get rid of them, how to treat bites, and more.",
+    "snippet": "To prevent bed bugs in your home: - Check secondhand furniture for any signs of bed bugs before bringing it home - Use a protective cover that encases mattresses and box springs. Check it regularly for holes. - Reduce clutter in your home so they have fewer places to hide - Unpack directly into your",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "6051",
+    "title": "Dehydration",
+    "url": "https://medlineplus.gov/dehydration.html",
+    "meta_desc": "Dehydration means your body doesn't have enough fluid. Learn about the signs and symptoms of dehydration, and what to do about it.",
+    "snippet": "- Do a physical exam - Check your vital signs - Ask about your symptoms Your provider may also order tests, such as: - Blood tests to check your electrolyte levels, especially potassium and sodium. Electrolytes are minerals in your body that have an electric charge. They have many important jobs, in",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "61",
+    "title": "Obesity",
+    "url": "https://medlineplus.gov/obesity.html",
+    "meta_desc": "Read about the causes of obesity and find out what you can do to decrease your risk of its associated health issues.",
+    "snippet": "- Ask about your health history, which may include reviewing your weight history, weight-loss efforts, and how physically active you are. - Do a physical exam, which may include checking your height, weight, and vital signs, as well as listening to your heart and lungs. - Order blood tests or other ",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "6121",
+    "title": "Blood Glucose",
+    "url": "https://medlineplus.gov/bloodglucose.html",
+    "meta_desc": "Your body processes the food you eat into glucose. Your blood carries glucose (blood sugar) to all of your body's cells to use for energy. Learn more.",
+    "snippet": "What are blood glucose targets? If you have diabetes, your blood glucose target is the range you try to reach as much as possible. The typical targets are: - Before a meal: 80 to 130 mg/dL - Two hours after the start of a meal: Less than 180 mg/dL Your blood glucose targets may be different, dependi",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "6465",
+    "title": "Steatotic Liver Disease",
+    "url": "https://medlineplus.gov/steatoticliverdisease.html",
+    "meta_desc": "Steatotic liver disease, formerly called fatty liver disease, happens when too much fat builds up in your liver. Learn about the causes and treatments.",
+    "snippet": "- Your medical history. This may include asking about your alcohol use and any medicines you take. - A physical exam. This may include checking your height and weight. Your provider may also check your body for signs of liver disease such as an enlarged liver or jaundice, a condition that causes you",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "1315",
+    "title": "Tremor",
+    "url": "https://medlineplus.gov/tremor.html",
+    "meta_desc": "Tremors are unintentional trembling or shaking movements in one or more parts of the body. Read about the types, such as essential tremor, and causes.",
+    "snippet": "How is tremor diagnosed? Your health care provider may use many tools to make a diagnosis: - A medical history, which includes asking about your symptoms - A physical exam, which includes checking: - Whether the tremor happens when the muscles are at rest or in action - The location of the tremor - ",
+    "score": 0.54545456
+   }
+  ],
+  "q013b": [
+   {
+    "doc_id": "444",
+    "title": "Traveler's Health",
+    "url": "https://medlineplus.gov/travelershealth.html",
+    "meta_desc": "Traveling can increase your chances of getting sick. Learn what you need to do to protect yourself before you take off and during your trip.",
+    "snippet": "Traveling can increase your chances of getting sick. A long flight can increase your risk for deep vein thrombosis. Once you arrive, it takes time to adjust to the water, food, and air in another place. Water in developing countries can contain viruses, bacteria, and parasites that cause stomach ups",
+    "score": 0.029850747
+   }
+  ],
+  "q014a": [],
+  "q015a": [],
+  "q015b": [
+   {
+    "doc_id": "265",
+    "title": "Growth Disorders",
+    "url": "https://medlineplus.gov/growthdisorders.html",
+    "meta_desc": "Growth disorders affect a child's development. The pituitary gland makes growth hormone. Abnormal growth can signal a gland problem or disease. ",
+    "snippet": "Does your child seem much shorter - or much taller - than other kids his or her age? It could be normal. Some children may be small for their age but still be developing normally. Some children are short or tall because their parents are. But some children have growth disorders. Growth disorders are",
+    "score": 0.0049751243
+   }
+  ],
+  "q016a": [],
+  "q017a": [],
+  "q017b": [],
+  "q018a": [],
+  "q019a": [],
+  "q019b": [
+   {
+    "doc_id": "3629",
+    "title": "Stuttering",
+    "url": "https://medlineplus.gov/stuttering.html",
+    "meta_desc": "Learn about stuttering, or stammering, a speech disorder that affects the flow of your speech. It is more common in children, who often outgrow it.",
+    "snippet": "How is stuttering diagnosed? Stuttering is usually diagnosed by a speech-language pathologist. This is a health professional who is trained to test and treat people with voice, speech, and language disorders. If you or your child stutters, your regular health care provider may give you a referral to",
+    "score": 0.025974026
+   },
+   {
+    "doc_id": "185",
+    "title": "Child Development",
+    "url": "https://medlineplus.gov/childdevelopment.html",
+    "meta_desc": "Ever wonder what's \"normal\" for your child? Child development includes physical, intellectual, social, and emotional changes. Learn more.",
+    "snippet": "As children grow older, they develop in several different ways. Child development includes physical, intellectual, social, and emotional changes. Children grow and mature at very different rates. It's hard to say what \"normal\" is. There can be big differences in height, weight, and build among healt",
+    "score": 0.010695187
+   }
+  ],
+  "q020a": [],
+  "q021a": [],
+  "q021b": [],
+  "q022a": [],
+  "q023a": [],
+  "q023b": [],
+  "q024a": [],
+  "q025a": [],
+  "q025b": [
+   {
+    "doc_id": "5583",
+    "title": "Peritoneal Disorders",
+    "url": "https://medlineplus.gov/peritonealdisorders.html",
+    "meta_desc": "Your peritoneum lines your abdominal wall. Disorders of the peritoneum aren't common but  include peritonitis, cancer and complications from dialysis.",
+    "snippet": "Your peritoneum is the tissue that lines your abdominal wall and covers most of the organs in your abdomen. A liquid, peritoneal fluid, lubricates the surface of this tissue. Disorders of the peritoneum are not common. They include: - Peritonitis - an inflammation of the peritoneum - Cancer - Compli",
+    "score": 0.11764706
+   },
+   {
+    "doc_id": "5808",
+    "title": "Kidney Cysts",
+    "url": "https://medlineplus.gov/kidneycysts.html",
+    "meta_desc": "Polycystic kidney disease (PKD) are kidney cysts that enlarge kidneys and make them work poorly, leading to kidney failure. Learn about PKD symptoms",
+    "snippet": "A cyst is a fluid-filled sac. You may get simple kidney cysts as you age; they are usually harmless. There are also some diseases which cause kidney cysts. One type is polycystic kidney disease (PKD). It runs in families. In PKD, many cysts grow in the kidneys. This can enlarge the kidneys and make ",
+    "score": 0.032258064
+   }
+  ],
+  "q026a": [
+   {
+    "doc_id": "5",
+    "title": "Heart Attack",
+    "url": "https://medlineplus.gov/heartattack.html",
+    "meta_desc": "A heart attack happens when the blood flow to the heart gets blocked. It causes heart damage and is a medical emergency. Know the symptoms and when to call 911.",
+    "snippet": "Heart attack symptoms can vary from mild to severe. The symptoms one person has may not be the same as someone else's. The most common symptoms include: - Chest discomfort. It is often in the center or left side of the chest. It usually lasts more than a few minutes and may go away and come back. It",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "1276",
+    "title": "Coronary Artery Disease",
+    "url": "https://medlineplus.gov/coronaryarterydisease.html",
+    "meta_desc": "Coronary artery disease (CAD) is the most common type of heart disease. It can lead to angina and heart attack. Read about symptoms and tests.",
+    "snippet": "Get emergency help right away if you have chest pain or discomfort that does not go away or happens while you are resting. This may be a sign of a heart attack. Call 911. What other problems does coronary artery disease cause? Over time, reduced blood flow from CAD can lead to serious heart problems",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "1226",
+    "title": "Hemorrhoids",
+    "url": "https://medlineplus.gov/hemorrhoids.html",
+    "meta_desc": "Hemorrhoids (piles) are swollen veins that sometimes protrude from the anus. Read these tips to find relief from uncomfortable symptoms. ",
+    "snippet": "With external hemorrhoids, you may have: - Anal itching - One or more hard, tender lumps near your anus - Anal pain, especially when sitting Too much straining, rubbing, or cleaning around your anus may make your symptoms worse. For many people, the symptoms of external hemorrhoids go away within a ",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "1274",
+    "title": "Interstitial Cystitis",
+    "url": "https://medlineplus.gov/interstitialcystitis.html",
+    "meta_desc": "Do you suffer from discomfort or pain in the bladder? If yes, you may be dealing with Interstitial cystitis (IC). Read more about it",
+    "snippet": "Interstitial cystitis (IC) is a condition that causes discomfort or pain in the bladder and a need to urinate frequently and urgently. It is far more common in women than in men. The symptoms vary from person to person. Some people may have pain without urgency or frequency. Others have urgency and ",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "142",
+    "title": "Angina",
+    "url": "https://medlineplus.gov/angina.html",
+    "meta_desc": "Angina is chest pain or discomfort when there is not enough blood flow to your heart muscle. Learn about angina symptoms and treatment.",
+    "snippet": "Angina is chest pain or discomfort you feel when there is not enough blood flow to your heart muscle. Your heart muscle needs the oxygen that the blood carries. Angina may feel like pressure or a squeezing pain in your chest. It may feel like indigestion. You may also feel pain in your shoulders, ar",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "144",
+    "title": "Anxiety",
+    "url": "https://medlineplus.gov/anxiety.html",
+    "meta_desc": "It's normal to be anxious at times. It may be time to get help if anxiety attack is severe or when anxiety doesn't stop. Learn about anxiety disorders.  ",
+    "snippet": "- Acceptance and commitment therapy may help with some anxiety disorders. It uses strategies such as mindfulness and goal setting to reduce discomfort and anxiety. - Medicines to treat anxiety disorders include anti-anxiety medicines and certain antidepressants. Some types of medicines may work bett",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "147",
+    "title": "Arrhythmia",
+    "url": "https://medlineplus.gov/arrhythmia.html",
+    "meta_desc": "If you have an arrhythmia, or irregular heartbeat, your heart may beat too quickly, too slowly, or with an irregular rhythm. Learn about causes and treatments.",
+    "snippet": "If you have risk factors, some situations that make your heart work harder, raise your blood pressure, or cause strong emotional stress may trigger an arrhythmia. What are the symptoms of an arrhythmia? You may not have any noticeable symptoms of an arrhythmia. Your provider may find an arrhythmia d",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "1537",
+    "title": "Indoor Air Pollution",
+    "url": "https://medlineplus.gov/indoorairpollution.html",
+    "meta_desc": "Indoor air pollution has the same negative effects as environmental pollution. Sources include mold, pesticides and more. Find out how you can reduce it.",
+    "snippet": "We usually think of air pollution as being outdoors, but the air in your house or office could also be polluted. Sources of indoor pollution include: - Mold and pollen - Tobacco smoke - Household products and pesticides - Gases such as radon and carbon monoxide - Materials used in the building such ",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "1605",
+    "title": "Mitral Valve Prolapse",
+    "url": "https://medlineplus.gov/mitralvalveprolapse.html",
+    "meta_desc": "Mitral valve prolapse (MVP) occurs when one of your heart's valves doesn't work properly. Problems are rare. Learn about symptoms and treatment.",
+    "snippet": "How is mitral valve prolapse (MVP) diagnosed? Health care providers often find MVP during routine health check-ups. If you have MVP, your provider may hear a clicking sound when listening to your heart with a stethoscope. If blood flows backwards through the valve, your heart may also make a whooshi",
+    "score": 0.2857143
+   },
+   {
+    "doc_id": "3210",
+    "title": "Sepsis",
+    "url": "https://medlineplus.gov/sepsis.html",
+    "meta_desc": "Sepsis is a serious illness and can lead to a life threatening condition called septic shock. Read about symptoms, treatment and risk factors for sepsis.",
+    "snippet": "Who is more likely to develop sepsis? Anyone with an infection could get sepsis. But certain people are more likely to develop it: - Adults 65 or older - People with chronic (long-lasting) conditions, such as diabetes, lung disease, cancer, and kidney disease - People with weakened immune systems - ",
+    "score": 0.2857143
+   }
+  ],
+  "q027a": [],
+  "q027b": [
+   {
+    "doc_id": "4274",
+    "title": "Bone Grafts",
+    "url": "https://medlineplus.gov/bonegrafts.html",
+    "meta_desc": "A bone graft is a surgical procedure where bone tissue is transplanted from your body or a donor's. Bone grafts repair diseased bones and bone loss.",
+    "snippet": "A bone graft transplants bone tissue. Surgeons use bone grafts to repair and rebuild diseased bones in your hips, knees, spine, and sometimes other bones and joints. Grafts can also repair bone loss caused by some types of fractures (broken bones) or cancers. Once your body accepts the bone graft, i",
+    "score": 0.61538464
+   },
+   {
+    "doc_id": "5893",
+    "title": "Childbirth Problems",
+    "url": "https://medlineplus.gov/childbirthproblems.html",
+    "meta_desc": "Complications may happen during childbirth including preterm labor, problems with the umbilical cord or position of the baby, and birth injuries.",
+    "snippet": "- Problems with the umbilical cord, such as the cord getting caught on the baby's arm, leg, or neck. It's also a problem if cord comes out before the baby does. - Problems with the position of the baby, such as breech, in which the baby is going to come out feet first - Shoulder dystocia, when the b",
+    "score": 0.54545456
+   },
+   {
+    "doc_id": "1232",
+    "title": "Rheumatoid Arthritis",
+    "url": "https://medlineplus.gov/rheumatoidarthritis.html",
+    "meta_desc": "Rheumatoid arthritis (RA) is a form of arthritis that causes pain, swelling, and stiffness in your joints. Your risk increases as you become an older adult.",
+    "snippet": "What is rheumatoid arthritis? Rheumatoid arthritis (RA) is a form of arthritis that causes pain, swelling, and stiffness in your joints. RA is an autoimmune disease. Although it is most common in the wrist and fingers, this disease can cause your immune system to attack any joint tissue. The inflamm",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "1299",
+    "title": "Kidney Transplantation",
+    "url": "https://medlineplus.gov/kidneytransplantation.html",
+    "meta_desc": "Read more about the process and details of a kidney transplantation and how they may affect your body.",
+    "snippet": "A kidney transplant is an operation that places a healthy kidney in your body. The transplanted kidney takes over the work of the two kidneys that failed, so you no longer need dialysis. During a transplant, the surgeon places the new kidney in your lower abdomen and connects the artery and vein of ",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "1512",
+    "title": "Diphtheria",
+    "url": "https://medlineplus.gov/diphtheria.html",
+    "meta_desc": "Diphtheria is a bacterial infection spread through contact with an infected person or object. Diphtheria usually affects the nose and throat.",
+    "snippet": "Diphtheria is a serious bacterial infection. You can catch it from a person who has the infection and coughs or sneezes. You can also get infected by coming in contact with an object, such as a toy, that has bacteria on it. Diphtheria usually affects the nose and throat. Symptoms include: - Sore thr",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "160",
+    "title": "Birth Control",
+    "url": "https://medlineplus.gov/birthcontrol.html",
+    "meta_desc": "Birth control, or contraception, is designed to prevent pregnancy. Read about the different options and their risks and benefits.",
+    "snippet": "Female condoms can also help prevent STIs. Contraceptive sponge | A small sponge that you put into the vagina to cover the cervix (the opening of the uterus). The sponge also contains a spermicide to kill sperm. Spermicide | A substance that can kill sperm cells. It comes in a foam, jelly, cream, su",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "1674",
+    "title": "Meniere's Disease",
+    "url": "https://medlineplus.gov/menieresdisease.html",
+    "meta_desc": "Meniere's disease is a disorder of the inner ear. Symptoms include severe dizziness, tinnitus, hearing loss, and ear pressure or pain. Learn more.",
+    "snippet": "Meniere's disease is a disorder of the inner ear. It can cause severe dizziness, a roaring sound in your ears called tinnitus, hearing loss that comes and goes and the feeling of ear pressure or pain. It usually affects just one ear. It is a common cause of hearing loss. Attacks of dizziness may com",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "305",
+    "title": "Childbirth",
+    "url": "https://medlineplus.gov/childbirth.html",
+    "meta_desc": "Childbirth is the process of having a baby. Learn about the 3 stages of labor, and how you can prepare, tell if you are in labor, and manage the pain.",
+    "snippet": "Signs that you might be going into labor include: - Regular contractions start to come closer together - Leaking fluid or bleeding from the vagina - Low, dull backache - Abdominal (belly) cramps The signs of labor, when labor starts, and the time it takes to deliver your baby can vary with each preg",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "3176",
+    "title": "Evaluating Health Information",
+    "url": "https://medlineplus.gov/evaluatinghealthinformation.html",
+    "meta_desc": "How do you know if health information you read can be trusted? Evaluating health information helps you know if the source is reliable. Learn more. ",
+    "snippet": "Look for a privacy policy section to see how your personal information will be used. Don't share information about yourself unless you're comfortable with any risks involved. When you find a website that seems to be trustworthy, don't stop there. Look to see if other reliable sites have similar heal",
+    "score": 0.44444445
+   },
+   {
+    "doc_id": "4277",
+    "title": "Triglycerides",
+    "url": "https://medlineplus.gov/triglycerides.html",
+    "meta_desc": "Triglycerides are a type of fat in your blood. Having a high level may raise the risk of heart disease, especially in women. Learn how to lower it.",
+    "snippet": "What are triglycerides? Triglycerides are a type of fat. They are the most common type of fat in your body. They come from foods, especially butter, oils, and other fats you eat. Triglycerides also come from extra calories. These are the calories that you eat, but your body does not need right away.",
+    "score": 0.44444445
+   }
+  ],
+  "q028a": [],
+  "q029a": [],
+  "q029b": [],
+  "q030a": [],
+  "q031a": [],
+  "q031b": [],
+  "q032a": [],
+  "q033a": [],
+  "q033b": [],
+  "q034a": [],
+  "q035a": [],
+  "q035b": [],
+  "q036a": [
+   {
+    "doc_id": "34",
+    "title": "High Blood Pressure",
+    "url": "https://medlineplus.gov/highbloodpressure.html",
+    "meta_desc": "High blood pressure (hypertension) develops when blood flows through arteries at higher than normal pressures. It increases the risk for heart disease and stroke.",
+    "snippet": "What are the different types of high blood pressure? There are two main types of high blood pressure: - Primary, or essential, high blood pressure. This is the most common type of high blood pressure. For most people who get this kind of blood pressure, it develops over time as you get older. - Seco",
+    "score": 0.16666667
+   },
+   {
+    "doc_id": "5717",
+    "title": "Shock",
+    "url": "https://medlineplus.gov/shock.html",
+    "meta_desc": "Shock happens when not enough blood and oxygen can get to your organs and tissues. It can be life threatening. Find out about symptoms and treatment.",
+    "snippet": "Shock happens when not enough blood and oxygen can get to your organs and tissues. It causes very low blood pressure and may be life-threatening. It often happens along with a serious injury. There are several kinds of shock. Hypovolemic shock happens when you lose a lot of blood or fluids. Causes i",
+    "score": 0.02173913
+   },
+   {
+    "doc_id": "380",
+    "title": "Sexual Assault",
+    "url": "https://medlineplus.gov/sexualassault.html",
+    "meta_desc": "Sexual assault is any kind of sexual activity, contact, or experience that happens without your consent. It is never the victim's fault. Learn more.",
+    "snippet": "What is sexual assault? Sexual assault is any kind of sexual activity, contact, or experience that happens without your consent. That means the sexual activity happens even though you don't agree to it. Sexual assault may happen with: - Physical force or threats of force - Sexual coercion (being pre",
+    "score": 0.00990099
+   },
+   {
+    "doc_id": "6345",
+    "title": "Chikungunya",
+    "url": "https://medlineplus.gov/chikungunya.html",
+    "meta_desc": "Mosquitoes carry the Chikungunya virus. Learn about Chikungunya prevention, symptoms, treatment, and more.",
+    "snippet": "Chikungunya is a virus that spread by the same kinds of mosquitoes that spread dengue and Zika virus. Rarely, the virus can spread from the pregnant parent to their newborn around the time of birth. It may also spread through contact with infected blood. There have been outbreaks of chikungunya viru",
+    "score": 0.0028490028
+   }
+  ],
+  "q037a": [],
+  "q037b": [],
+  "q038a": [],
+  "q039a": [],
+  "q039b": [
+   {
+    "doc_id": "1313",
+    "title": "Underage Drinking",
+    "url": "https://medlineplus.gov/underagedrinking.html",
+    "meta_desc": "Kids often begin drinking to look \"cool\" or fit in with their peers. Parents can help their kids avoid alcohol problems. Learn more.",
+    "snippet": "Alcohol is the most widely misused substance among America's youth. Drinking by young people has big health and safety risks. It is dangerous because it: - Causes many deaths and injuries - Can lead to poor decisions about engaging in risky behavior, such as drinking and driving or unprotected sex -",
+    "score": 0.016393444
+   }
+  ],
+  "q040a": []
+ },
+ "latency_ms": {
+  "q001a": 65.61,
+  "q001b": 3.58,
+  "q002a": 3.95,
+  "q003a": 10.11,
+  "q003b": 2.2,
+  "q004a": 4.55,
+  "q005a": 4.36,
+  "q005b": 5.53,
+  "q006a": 2.27,
+  "q007a": 37.32,
+  "q007b": 2.91,
+  "q008a": 3.95,
+  "q009a": 2.74,
+  "q009b": 1.26,
+  "q010a": 3.72,
+  "q011a": 1.93,
+  "q011b": 1.5,
+  "q012a": 1.6,
+  "q013a": 14.34,
+  "q013b": 1.12,
+  "q014a": 2.13,
+  "q015a": 4.99,
+  "q015b": 1.59,
+  "q016a": 1.23,
+  "q017a": 1.5,
+  "q017b": 1.01,
+  "q018a": 1.29,
+  "q019a": 1.18,
+  "q019b": 1.25,
+  "q020a": 1.42,
+  "q021a": 1.92,
+  "q021b": 1.28,
+  "q022a": 1.74,
+  "q023a": 1.54,
+  "q023b": 0.84,
+  "q024a": 0.91,
+  "q025a": 1.03,
+  "q025b": 1.01,
+  "q026a": 1.65,
+  "q027a": 1.09,
+  "q027b": 5.03,
+  "q028a": 1.77,
+  "q029a": 2.18,
+  "q029b": 1.21,
+  "q030a": 1.25,
+  "q031a": 1.4,
+  "q031b": 1.14,
+  "q032a": 1.13,
+  "q033a": 1.48,
+  "q033b": 1.08,
+  "q034a": 1.37,
+  "q035a": 1.63,
+  "q035b": 1.73,
+  "q036a": 2.91,
+  "q037a": 1.32,
+  "q037b": 1.25,
+  "q038a": 1.21,
+  "q039a": 1.17,
+  "q039b": 1.45,
+  "q040a": 1.2
+ }
+}
