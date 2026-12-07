@@ -1,0 +1,28 @@
+{
+  "config": {
+    "judgments": 312,
+    "n_boot": 2000,
+    "queries": 60,
+    "runs": [
+      "fts_and",
+      "fts_or"
+    ]
+  },
+  "config_sha256": "56b95b2c99f11330a10a90e7f6abb1121670846053c8cea0dcb2e0fb52a0e921",
+  "created_utc": "2026-12-06T03:21:07+00:00",
+  "dataset_versions": {
+    "fts_and": "2026-11-12",
+    "fts_or": "2026-11-12"
+  },
+  "git": {
+    "commit": "ecae53c2e2640c09f943cb7e317356e4e23258d2",
+    "uncommitted_changes": true
+  },
+  "name": "retrieval-evaluation",
+  "notes": null,
+  "packages": {},
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "schema_version": 1,
+  "seed": 0
+}
