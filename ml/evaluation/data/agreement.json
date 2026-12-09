@@ -1,0 +1,24 @@
+{
+  "kind": "test-retest, same annotator (not independent inter-annotator agreement)",
+  "pairs": 31,
+  "percent_agreement": 0.8387096774193549,
+  "cohen_kappa": 0.7399328859060403,
+  "linear_weighted_kappa": 0.7963206307490144,
+  "confusion_first_vs_second": {
+    "0": {
+      "0": 15,
+      "1": 0,
+      "2": 0
+    },
+    "1": {
+      "0": 0,
+      "1": 8,
+      "2": 2
+    },
+    "2": {
+      "0": 0,
+      "1": 3,
+      "2": 3
+    }
+  }
+}
