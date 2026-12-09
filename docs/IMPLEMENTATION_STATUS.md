@@ -68,7 +68,7 @@ Observations, not yet analysed:
 | API commands `sample-topics` and `retrieval-run`, evaluation folder mount | WRITTEN | SQL not executed yet; the new CI job runs them on the fixture |
 | Benchmark questions and relevance judgments | CREATED (v0, single annotator) | 40 information needs, 60 queries, 156 pooled judgments plus 96 copied to paraphrases |
 | Baseline retrieval results (`fts_and`, `fts_or`) | MEASURED (v0) | `docs/RESULTS_RETRIEVAL.md`: `fts_or` nDCG@10 0.554 [0.464, 0.636] against `fts_and` 0.074 [0.031, 0.126]; wide intervals, pooled judging |
-| Inter-annotator agreement | NOT AVAILABLE | no second annotator; a same-person test-retest check on 20% of pairs is due at least 3 days after judging |
+| Inter-annotator agreement | NOT AVAILABLE | no second annotator. Same-person test-retest on 31 pairs: agreement 83.9%, kappa 0.740 (interval 0.531 to 0.934); see `docs/RESULTS_RETRIEVAL.md` |
 
 ## Known limitations
 
@@ -98,4 +98,4 @@ Observations, not yet analysed:
 
 ## Next concrete task
 
-Re-judge 20% of the pooled pairs at least 3 days after judging and report the test-retest agreement. Then M2: add BM25, dense and hybrid retrieval, judge their new documents, and compare them on the benchmark.
+M2: add BM25, dense and hybrid retrieval, judge their new documents, and compare them on the benchmark. Recruit a second annotator before making strong claims.

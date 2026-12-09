@@ -41,8 +41,31 @@ Test split alone: `fts_and` nDCG@10 0.084 [0.030, 0.148], `fts_or` 0.559 [0.456,
 - **Absolute quality.** Recall@10 is measured against the known relevant topics: each writer's seed topic plus the topics judged 1 or 2 from a pool built from these same two systems. Relevant topics that neither system surfaced were never judged, so they cannot be counted. Only 34% of the `fts_or` top 10 was judged, and the rest counts as not relevant, so the numbers depend on the pool.
 - **Generalisation to real users.** The questions are long, written from documents, and by one author; if an AI assistant drafted any of them, that must be stated wherever results are quoted.
 - **Any claim about dense, hybrid or reranked retrieval.** None was run. Adding a system means judging its new documents first (`make_pool` only asks for pairs not yet judged).
-- **Inter-annotator agreement.** There is one annotator. A same-person test-retest check on 20% of the pooled pairs, at least 3 days after judging, is still to be done and will be reported as test-retest, not independent agreement.
+- **Inter-annotator agreement.** There is one annotator, so independent agreement cannot be reported. The same-person test-retest below measures only the annotator's own consistency.
 - **Latency.** Measured once, on a laptop inside Docker, including the database round trip. It is an order of magnitude only.
+
+## Annotation reliability (same person, not independent)
+
+A random 20% of the pooled base pairs (31 pairs) were judged a second time, at least 3 days after the first pass and without showing the first grades. The seed labels written with the questions were not re-judged.
+
+| Measure | Value |
+|---|---|
+| Pairs | 31 |
+| Exact agreement | 26 of 31 (83.9%) |
+| Cohen's kappa | 0.740 (bootstrap 95% interval over pairs 0.531 to 0.934) |
+| Linear-weighted kappa | 0.796 (0.629 to 0.945) |
+
+Second pass (columns) against first pass (rows):
+
+| First \ second | 0 | 1 | 2 |
+|---|---|---|---|
+| 0 | 15 | 0 | 0 |
+| 1 | 0 | 8 | 2 |
+| 2 | 0 | 3 | 3 |
+
+All five disagreements are between grades 1 and 2. No pair moved between "not relevant" and "relevant", so Recall, Precision and MRR (which only use relevant or not) did not change on this sample; nDCG also uses the 1-versus-2 distinction, and of the 16 pairs graded 1 or 2 on the first pass, 5 changed grade. The interval is wide because there are only 31 pairs.
+
+This shows the annotator was consistent with themselves. It does not show agreement with another person, and it cannot reveal a consistent bias in how grades were given. A second annotator is needed before any strong claim.
 
 ## Reproduce
 
