@@ -1,0 +1,44 @@
+# Retrieval study (M2): protocol
+
+Written before any M2 result exists, so choices cannot be made after seeing the numbers.
+
+## Question
+
+On CuraTrust-Retrieval v0, do BM25, dense retrieval, hybrid fusion and reranking find more of the known relevant MedlinePlus topics than the PostgreSQL full-text baselines, and at what cost in latency and complexity?
+
+## Systems and fixed settings
+
+| System id | What it is | Status |
+|---|---|---|
+| `fts_and` | PostgreSQL full-text, every word must match | measured |
+| `fts_or` | PostgreSQL full-text, any word may match | measured |
+| `bm25` | BM25 (k1 = 1.2, b = 0.75) over the same stemmed lexemes as the full-text index, document scored by its best chunk | written, not yet run |
+| `dense_bge` | `BAAI/bge-small-en-v1.5`, cosine similarity, best chunk per document | planned |
+| `dense_medcpt` | MedCPT query and article encoders, same scoring | planned |
+| `hybrid_*` | reciprocal rank fusion (k = 60) of `bm25` with each dense system, top 50 of each list | planned |
+| `rerank_*` | cross-encoder over the top 50 of the best first-stage system | planned |
+
+Settings are fixed now and are not tuned: BM25 parameters as above; chunks as ingested (220 approximate tokens, 40 overlap); chunk text embedded as heading plus text; queries embedded without an instruction prefix; no query rewriting.
+
+## Metrics and comparisons
+
+- Primary: nDCG@10. Secondary: Recall@10, MRR@10, Precision@5, judged fraction of the top 10, latency (p50 and p95).
+- Every number comes with a 95% cluster-bootstrap interval that resamples whole question groups. Systems are compared with the paired version of the same bootstrap.
+- Any choice between variants of one system is made on the dev split only. The test split is reported once for the chosen configuration, together with every fixed system above.
+
+## Judging rounds
+
+After each new system is run, `make_pool` lists only the topics nobody has judged yet (at most 3 per question group), judged blind to the system that found them. The final tables are computed after all rounds, so every system is scored against the same relevance judgments, and the judged fraction is reported next to each system.
+
+## Reporting
+
+- All systems are reported, including ones that do not beat the baseline. A null or mixed result is a result.
+- Statements about relevance are limited to what the benchmark supports: one annotator, a pool built from the systems studied, long questions written from documents, a small sample. See `docs/RESULTS_RETRIEVAL.md`.
+
+## Adoption rule for the API
+
+A system replaces the current `/api/v1/search` behaviour only if its paired nDCG@10 difference against `fts_or` on the test split has an interval entirely above zero and its p95 latency stays under 250 ms on the development laptop. If it does not, the simpler system stays.
+
+## Environment
+
+Embedding and reranking experiments run in a separate environment (`ml/retrieval_lab/`, planned), not in the API image. Vectors are cached by model revision, corpus version and chunk content hash, and are not committed.
