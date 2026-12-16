@@ -310,3 +310,149 @@
 {"doc_id": "1339", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-05", "query_id": "q040a"}
 {"doc_id": "6351", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-05", "query_id": "q040a"}
 {"doc_id": "6450", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-05", "query_id": "q040a"}
+{"doc_id": "3639", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q001a"}
+{"doc_id": "3639", "grade": 0, "inherited_from": "q001a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q001b"}
+{"doc_id": "86", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q001a"}
+{"doc_id": "86", "grade": 1, "inherited_from": "q001a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q001b"}
+{"doc_id": "279", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q002a"}
+{"doc_id": "5350", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q002a"}
+{"doc_id": "3069", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003a"}
+{"doc_id": "3069", "grade": 0, "inherited_from": "q003a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003b"}
+{"doc_id": "4606", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003a"}
+{"doc_id": "4606", "grade": 0, "inherited_from": "q003a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003b"}
+{"doc_id": "6081", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003a"}
+{"doc_id": "6081", "grade": 1, "inherited_from": "q003a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q003b"}
+{"doc_id": "4208", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q004a"}
+{"doc_id": "5914", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q004a"}
+{"doc_id": "7407", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q004a"}
+{"doc_id": "222", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005a"}
+{"doc_id": "222", "grade": 0, "inherited_from": "q005a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005b"}
+{"doc_id": "5603", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005a"}
+{"doc_id": "5603", "grade": 0, "inherited_from": "q005a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005b"}
+{"doc_id": "6545", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005a"}
+{"doc_id": "6545", "grade": 1, "inherited_from": "q005a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q005b"}
+{"doc_id": "1", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q006a"}
+{"doc_id": "1526", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q006a"}
+{"doc_id": "1382", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007a"}
+{"doc_id": "1382", "grade": 0, "inherited_from": "q007a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007b"}
+{"doc_id": "5955", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007a"}
+{"doc_id": "5955", "grade": 0, "inherited_from": "q007a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007b"}
+{"doc_id": "6011", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007a"}
+{"doc_id": "6011", "grade": 1, "inherited_from": "q007a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q007b"}
+{"doc_id": "1505", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q008a"}
+{"doc_id": "6681", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q008a"}
+{"doc_id": "244", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009a"}
+{"doc_id": "244", "grade": 0, "inherited_from": "q009a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009b"}
+{"doc_id": "330", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009a"}
+{"doc_id": "330", "grade": 0, "inherited_from": "q009a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009b"}
+{"doc_id": "371", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009a"}
+{"doc_id": "371", "grade": 0, "inherited_from": "q009a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q009b"}
+{"doc_id": "3639", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q010a"}
+{"doc_id": "1547", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011a"}
+{"doc_id": "1547", "grade": 1, "inherited_from": "q011a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011b"}
+{"doc_id": "185", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011a"}
+{"doc_id": "185", "grade": 1, "inherited_from": "q011a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011b"}
+{"doc_id": "306", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011a"}
+{"doc_id": "306", "grade": 0, "inherited_from": "q011a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q011b"}
+{"doc_id": "4329", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q012a"}
+{"doc_id": "5932", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q012a"}
+{"doc_id": "3044", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013a"}
+{"doc_id": "3044", "grade": 0, "inherited_from": "q013a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013b"}
+{"doc_id": "3104", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013a"}
+{"doc_id": "3104", "grade": 1, "inherited_from": "q013a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013b"}
+{"doc_id": "6322", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013a"}
+{"doc_id": "6322", "grade": 1, "inherited_from": "q013a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q013b"}
+{"doc_id": "1257", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q014a"}
+{"doc_id": "3186", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q014a"}
+{"doc_id": "1244", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015a"}
+{"doc_id": "1244", "grade": 1, "inherited_from": "q015a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015b"}
+{"doc_id": "1547", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015a"}
+{"doc_id": "1547", "grade": 1, "inherited_from": "q015a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015b"}
+{"doc_id": "4077", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015a"}
+{"doc_id": "4077", "grade": 0, "inherited_from": "q015a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q015b"}
+{"doc_id": "7131", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q016a"}
+{"doc_id": "351", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017a"}
+{"doc_id": "351", "grade": 0, "inherited_from": "q017a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017b"}
+{"doc_id": "5419", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017a"}
+{"doc_id": "5419", "grade": 1, "inherited_from": "q017a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017b"}
+{"doc_id": "616", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017a"}
+{"doc_id": "616", "grade": 1, "inherited_from": "q017a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q017b"}
+{"doc_id": "115", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019a"}
+{"doc_id": "115", "grade": 0, "inherited_from": "q019a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019b"}
+{"doc_id": "1313", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019a"}
+{"doc_id": "1313", "grade": 1, "inherited_from": "q019a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019b"}
+{"doc_id": "3637", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019a"}
+{"doc_id": "3637", "grade": 1, "inherited_from": "q019a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q019b"}
+{"doc_id": "422", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q020a"}
+{"doc_id": "490", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q020a"}
+{"doc_id": "1233", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q021a"}
+{"doc_id": "1233", "grade": 0, "inherited_from": "q021a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q021b"}
+{"doc_id": "918", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q021a"}
+{"doc_id": "918", "grade": 1, "inherited_from": "q021a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q021b"}
+{"doc_id": "1569", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q022a"}
+{"doc_id": "4602", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q022a"}
+{"doc_id": "1609", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023a"}
+{"doc_id": "1609", "grade": 0, "inherited_from": "q023a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023b"}
+{"doc_id": "3067", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023a"}
+{"doc_id": "3067", "grade": 0, "inherited_from": "q023a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023b"}
+{"doc_id": "5188", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023a"}
+{"doc_id": "5188", "grade": 0, "inherited_from": "q023a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q023b"}
+{"doc_id": "1330", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025a"}
+{"doc_id": "1330", "grade": 1, "inherited_from": "q025a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025b"}
+{"doc_id": "3789", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025a"}
+{"doc_id": "3789", "grade": 1, "inherited_from": "q025a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025b"}
+{"doc_id": "477", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025a"}
+{"doc_id": "477", "grade": 0, "inherited_from": "q025a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q025b"}
+{"doc_id": "6545", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q026a"}
+{"doc_id": "7", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q026a"}
+{"doc_id": "115", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027a"}
+{"doc_id": "115", "grade": 1, "inherited_from": "q027a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027b"}
+{"doc_id": "1674", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027a"}
+{"doc_id": "1674", "grade": 1, "inherited_from": "q027a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027b"}
+{"doc_id": "3106", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027a"}
+{"doc_id": "3106", "grade": 0, "inherited_from": "q027a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q027b"}
+{"doc_id": "3787", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q028a"}
+{"doc_id": "4645", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q028a"}
+{"doc_id": "1564", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029a"}
+{"doc_id": "1564", "grade": 0, "inherited_from": "q029a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029b"}
+{"doc_id": "205", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029a"}
+{"doc_id": "205", "grade": 1, "inherited_from": "q029a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029b"}
+{"doc_id": "394", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029a"}
+{"doc_id": "394", "grade": 0, "inherited_from": "q029a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q029b"}
+{"doc_id": "533", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q030a"}
+{"doc_id": "3115", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031a"}
+{"doc_id": "3115", "grade": 2, "inherited_from": "q031a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031b"}
+{"doc_id": "3167", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031a"}
+{"doc_id": "3167", "grade": 1, "inherited_from": "q031a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031b"}
+{"doc_id": "6039", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031a"}
+{"doc_id": "6039", "grade": 2, "inherited_from": "q031a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q031b"}
+{"doc_id": "33", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q032a"}
+{"doc_id": "4287", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q032a"}
+{"doc_id": "152", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033a"}
+{"doc_id": "152", "grade": 0, "inherited_from": "q033a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033b"}
+{"doc_id": "4070", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033a"}
+{"doc_id": "4070", "grade": 2, "inherited_from": "q033a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033b"}
+{"doc_id": "5914", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033a"}
+{"doc_id": "5914", "grade": 1, "inherited_from": "q033a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q033b"}
+{"doc_id": "5624", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q034a"}
+{"doc_id": "5955", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q034a"}
+{"doc_id": "179", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035a"}
+{"doc_id": "179", "grade": 1, "inherited_from": "q035a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035b"}
+{"doc_id": "4359", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035a"}
+{"doc_id": "4359", "grade": 1, "inherited_from": "q035a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035b"}
+{"doc_id": "510", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035a"}
+{"doc_id": "510", "grade": 1, "inherited_from": "q035a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q035b"}
+{"doc_id": "3873", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q036a"}
+{"doc_id": "4212", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q036a"}
+{"doc_id": "86", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q037a"}
+{"doc_id": "86", "grade": 2, "inherited_from": "q037a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q037b"}
+{"doc_id": "214", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q038a"}
+{"doc_id": "283", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q038a"}
+{"doc_id": "155", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039a"}
+{"doc_id": "155", "grade": 1, "inherited_from": "q039a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039b"}
+{"doc_id": "1564", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039a"}
+{"doc_id": "1564", "grade": 0, "inherited_from": "q039a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039b"}
+{"doc_id": "380", "grade": 0, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039a"}
+{"doc_id": "380", "grade": 0, "inherited_from": "q039a", "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q039b"}
+{"doc_id": "3048", "grade": 1, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q040a"}
+{"doc_id": "6308", "grade": 2, "judged_by": "gargi", "judged_on": "2026-12-15", "query_id": "q040a"}
