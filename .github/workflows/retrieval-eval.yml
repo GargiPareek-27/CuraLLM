@@ -54,6 +54,7 @@ jobs:
           JSONL
           docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_and --k 5 --out work/run_and.json
           docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_or --k 5 --out work/run_or.json
+          docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system bm25 --k 5 --out work/run_bm25.json
       - name: Check the runs and the evaluation report
         run: |
           python3 - <<'PY'
@@ -64,10 +65,14 @@ jobs:
           assert run_and["queries"]["qci1"][0]["doc_id"] == "9001", run_and
           assert "9001" in [e["doc_id"] for e in run_or["queries"]["qci2"]], run_or
           assert run_or["corpus_version"] == "2026-01-01" and set(run_or["latency_ms"]) == {"qci1", "qci2"}
+          run_bm25 = json.load(open("ml/evaluation/data/work/run_bm25.json"))
+          assert run_bm25["system"] == "bm25" and "index_build_ms" in run_bm25
+          assert run_bm25["queries"]["qci1"][0]["doc_id"] == "9001", run_bm25
+          assert "9001" in [e["doc_id"] for e in run_bm25["queries"]["qci2"]], run_bm25
           PY
           python3 -m ml.evaluation.retrieval.evaluate \
             --queries ml/evaluation/data/work/ci_queries.jsonl --qrels ml/evaluation/data/work/ci_qrels.jsonl \
-            --runs ml/evaluation/data/work/run_and.json ml/evaluation/data/work/run_or.json \
+            --runs ml/evaluation/data/work/run_and.json ml/evaluation/data/work/run_or.json ml/evaluation/data/work/run_bm25.json \
             --out-dir /tmp/ci_results --n-boot 50
           grep -q "| fts_or |" /tmp/ci_results/results.md
       - name: Show container logs on failure

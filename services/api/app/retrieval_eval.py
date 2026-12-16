@@ -11,9 +11,10 @@ from pathlib import Path
 
 from sqlalchemy import text
 
+from app.bm25 import Bm25Index, rank_documents
 from app.ingestion.medlineplus import SOURCE_ID
 
-SYSTEMS = ("fts_and", "fts_or")
+SYSTEMS = ("fts_and", "fts_or", "bm25")
 _WORD = re.compile(r"[A-Za-z0-9']+")
 
 
@@ -87,12 +88,67 @@ def search_documents(engine, system: str, question: str, k: int) -> list[dict]:
     ]
 
 
+_TERMS_SQL = text(
+    """
+    SELECT c.id AS chunk_id, t.lexeme AS lexeme, COALESCE(array_length(t.positions, 1), 1) AS tf
+    FROM chunks c JOIN documents d ON d.id = c.document_id
+    CROSS JOIN LATERAL unnest(c.search_vector) AS t(lexeme, positions, weights)
+    WHERE d.is_active AND d.source_id = :source
+    """
+)
+_CHUNKS_SQL = text(
+    """
+    SELECT c.id AS chunk_id, d.external_id AS doc_id, d.title, d.url,
+           d.metadata ->> 'meta_description' AS meta_desc, c.text AS chunk_text
+    FROM chunks c JOIN documents d ON d.id = c.document_id
+    WHERE d.is_active AND d.source_id = :source
+    """
+)
+_QUERY_TERMS_SQL = text("SELECT t.lexeme FROM unnest(to_tsvector('english', :q)) AS t(lexeme, positions, weights)")
+
+
+def load_bm25(engine):
+    """Build an in-memory BM25 index over the active chunks, using PostgreSQL's own stemmed lexemes."""
+    counts = {}
+    with engine.connect() as connection:
+        for row in connection.execute(_TERMS_SQL, {"source": SOURCE_ID}).mappings():
+            counts.setdefault(row["chunk_id"], {})[row["lexeme"]] = row["tf"]
+        info, doc_of = {}, {}
+        for row in connection.execute(_CHUNKS_SQL, {"source": SOURCE_ID}).mappings():
+            doc_of[row["chunk_id"]] = row["doc_id"]
+            info[row["chunk_id"]] = {
+                "doc_id": row["doc_id"],
+                "title": row["title"],
+                "url": row["url"],
+                "meta_desc": row["meta_desc"] or "",
+                "snippet": " ".join(row["chunk_text"].split())[:300],
+            }
+            counts.setdefault(row["chunk_id"], {})
+    return Bm25Index(counts), doc_of, info
+
+
+def search_bm25(engine, state, question: str, k: int) -> list[dict]:
+    index, doc_of, info = state
+    with engine.connect() as connection:
+        terms = [row[0] for row in connection.execute(_QUERY_TERMS_SQL, {"q": question})]
+    ranked = rank_documents(index.score(terms), doc_of, k)
+    return [{**info[chunk_id], "score": float(score)} for _, chunk_id, score in ranked]
+
+
 def run_system(engine, system: str, queries: list[dict], k: int) -> dict:
     """Run every query and record the ranking and the latency of each lookup."""
-    results, latency = {}, {}
+    results, latency, extra = {}, {}, {}
+    state = None
+    if system == "bm25":
+        started = time.perf_counter()
+        state = load_bm25(engine)
+        extra["index_build_ms"] = round((time.perf_counter() - started) * 1000, 2)
     for query in queries:
         started = time.perf_counter()
-        results[query["id"]] = search_documents(engine, system, query["text"], k)
+        if system == "bm25":
+            results[query["id"]] = search_bm25(engine, state, query["text"], k)
+        else:
+            results[query["id"]] = search_documents(engine, system, query["text"], k)
         latency[query["id"]] = round((time.perf_counter() - started) * 1000, 2)
     with engine.connect() as connection:
         version = connection.execute(
@@ -106,6 +162,7 @@ def run_system(engine, system: str, queries: list[dict], k: int) -> dict:
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "queries": results,
         "latency_ms": latency,
+        **extra,
     }
 
 
