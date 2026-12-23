@@ -3,6 +3,7 @@
 Files are read and written only under the evaluation data folder, which docker-compose
 mounts from ./ml/evaluation/data into the api container at /app/eval_data.
 """
+import hashlib
 import os
 import re
 import time
@@ -164,6 +165,43 @@ def run_system(engine, system: str, queries: list[dict], k: int) -> dict:
         "latency_ms": latency,
         **extra,
     }
+
+
+_EXPORT_SQL = text(
+    """
+    SELECT c.id AS chunk_id, d.external_id AS doc_id, c.chunk_index, d.title, d.url,
+           d.metadata ->> 'meta_description' AS meta_desc, c.heading, c.text, d.corpus_version
+    FROM chunks c JOIN documents d ON d.id = c.document_id
+    WHERE d.is_active AND d.source_id = :source
+    ORDER BY d.external_id, c.chunk_index
+    """
+)
+
+
+def chunk_hash(heading: str, body: str) -> str:
+    """Hash of exactly what the embedding lab embeds (heading, a newline, then the chunk text)."""
+    return hashlib.sha256(f"{heading}\n{body}".encode("utf-8")).hexdigest()
+
+
+def export_chunks(engine) -> list[dict]:
+    """Every active chunk with its document fields, in a stable order, for offline embedding."""
+    with engine.connect() as connection:
+        rows = connection.execute(_EXPORT_SQL, {"source": SOURCE_ID}).mappings().all()
+    return [
+        {
+            "chunk_id": row["chunk_id"],
+            "doc_id": row["doc_id"],
+            "chunk_index": row["chunk_index"],
+            "title": row["title"],
+            "url": row["url"],
+            "meta_desc": row["meta_desc"] or "",
+            "heading": row["heading"],
+            "text": row["text"],
+            "corpus_version": row["corpus_version"],
+            "text_sha256": chunk_hash(row["heading"], row["text"]),
+        }
+        for row in rows
+    ]
 
 
 _SAMPLE_SQL = text(

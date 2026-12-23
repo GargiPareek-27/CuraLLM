@@ -18,6 +18,15 @@ jobs:
       - name: Annotation tool logic
         run: node ml/evaluation/retrieval/annotate_core_test.js
 
+  lab-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install numpy for the embedding lab's tests
+        run: python3 -m pip install "numpy>=2,<3"
+      - name: Embedding lab unit tests (no model downloads)
+        run: python3 -m unittest discover -s ml/retrieval_lab -t . -p "test_*.py"
+
   stack:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -55,6 +64,8 @@ jobs:
           docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_and --k 5 --out work/run_and.json
           docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system fts_or --k 5 --out work/run_or.json
           docker compose exec -T api python -m app.cli retrieval-run --queries work/ci_queries.jsonl --system bm25 --k 5 --out work/run_bm25.json
+          docker compose exec -T api python -m app.cli export-chunks --out work/chunks.jsonl
+          python3 -c "import json; rows = [json.loads(l) for l in open('ml/evaluation/data/work/chunks.jsonl', encoding='utf-8')]; assert len(rows) >= 3 and all(len(r['text_sha256']) == 64 for r in rows), rows[:1]"
       - name: Check the runs and the evaluation report
         run: |
           python3 - <<'PY'

@@ -6,6 +6,7 @@
   python -m app.cli search "high blood pressure"
   python -m app.cli corpus-stats
   python -m app.cli sample-topics --n 40 --seed 20261118 --out work/topics_sample.json
+  python -m app.cli export-chunks --out work/chunks.jsonl
   python -m app.cli retrieval-run --queries queries.jsonl --system fts_or --k 10 --out runs/fts_or.json
 """
 import argparse
@@ -165,6 +166,29 @@ def cmd_sample_topics(args) -> int:
     return 0
 
 
+def cmd_export_chunks(args) -> int:
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from app.db import get_engine
+    from app.retrieval_eval import export_chunks, resolve_eval_path
+
+    try:
+        out = resolve_eval_path(args.out)
+        chunks = export_chunks(get_engine())
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 2
+    except SQLAlchemyError as error:
+        print(f"ERROR: database problem ({type(error).__name__}).", file=sys.stderr)
+        return 1
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="\n") as handle:
+        for chunk in chunks:
+            handle.write(json.dumps(chunk, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"Wrote {len(chunks)} chunks to {out}")
+    return 0
+
+
 def cmd_retrieval_run(args) -> int:
     from sqlalchemy.exc import SQLAlchemyError
 
@@ -222,6 +246,9 @@ def main(argv: list[str] | None = None) -> int:
     sample.add_argument("--seed", default="20261118")
     sample.add_argument("--out", required=True)
 
+    export = sub.add_parser("export-chunks", help="Write every active chunk to JSON lines for the embedding lab.")
+    export.add_argument("--out", required=True)
+
     run = sub.add_parser("retrieval-run", help="Rank documents for every benchmark query.")
     run.add_argument("--queries", required=True)
     run.add_argument("--system", required=True)
@@ -239,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_corpus_stats()
     if args.command == "sample-topics":
         return cmd_sample_topics(args)
+    if args.command == "export-chunks":
+        return cmd_export_chunks(args)
     if args.command == "retrieval-run":
         return cmd_retrieval_run(args)
     return 2
