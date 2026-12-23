@@ -25,3 +25,11 @@ def test_paths_must_stay_inside_the_evaluation_folder(tmp_path, monkeypatch):
     for bad in ("../outside.json", "/etc/passwd", "runs/../../outside.json"):
         with pytest.raises(ValueError):
             re_eval.resolve_eval_path(bad)
+
+
+def test_chunk_hash_is_stable_and_covers_heading_and_text():
+    first = re_eval.chunk_hash("Title | Also called", "Body text.")
+    assert first == re_eval.chunk_hash("Title | Also called", "Body text.")
+    assert first != re_eval.chunk_hash("Title", "Body text.")
+    assert first != re_eval.chunk_hash("Title | Also called", "Body text!")
+    assert len(first) == 64

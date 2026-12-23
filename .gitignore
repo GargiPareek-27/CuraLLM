@@ -31,6 +31,8 @@ hf_token*
 /artifacts/
 # Benchmark working files (raw exports and pools). Queries, qrels and runs are tracked.
 /ml/evaluation/data/work/
+# Embedding caches are rebuilt from the corpus and are not committed.
+/ml/retrieval_lab/cache/
 /backups/
 /storage/
 wandb/

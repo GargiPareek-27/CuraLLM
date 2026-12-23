@@ -1,0 +1,6 @@
+# Research environment. Versions are bounded here, and every run file records the exact versions used.
+# torch is installed first from the CPU-only index (see the Dockerfile).
+numpy>=2,<3
+transformers>=4.44,<7
+sentence-transformers>=3,<8
+huggingface-hub>=0.24,<3

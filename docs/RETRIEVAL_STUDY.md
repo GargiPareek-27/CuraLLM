@@ -39,6 +39,14 @@ After each new system is run, `make_pool` lists only the topics nobody has judge
 
 A system replaces the current `/api/v1/search` behaviour only if its paired nDCG@10 difference against `fts_or` on the test split has an interval entirely above zero and its p95 latency stays under 250 ms on the development laptop. If it does not, the simpler system stays.
 
+## Dense retrieval details (fixed before any dense result)
+
+- Each chunk is embedded as its heading and text: joined by a newline for `bge`, and as a title and text pair for MedCPT, as its model card shows.
+- `dense_bge`: cosine similarity (vectors normalised), no query instruction prefix.
+- `dense_medcpt`: dot product, query encoder for questions (cut at 64 tokens) and article encoder for chunks (cut at 512), taking each model's first-token vector as its model card does.
+- A document is scored by its best chunk. Ties break by chunk order, which is document id then chunk index.
+- Each run file records the model revision, the package versions and the time to embed the corpus, so a result can be traced to an exact environment.
+
 ## Environment
 
-Embedding and reranking experiments run in a separate environment (`ml/retrieval_lab/`, planned), not in the API image. Vectors are cached by model revision, corpus version and chunk content hash, and are not committed.
+Embedding and reranking experiments run in a separate Docker image (`ml/retrieval_lab/`, opt-in compose profile `lab`), not in the API image. Vectors are cached by model revision, corpus version and chunk content hash, and are not committed.

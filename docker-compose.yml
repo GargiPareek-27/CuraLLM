@@ -56,5 +56,14 @@ services:
       retries: 20
     restart: unless-stopped
 
+  # Research only (opt-in): embedding experiments. Start with: docker compose --profile lab run --rm lab ...
+  lab:
+    profiles: ["lab"]
+    build: ./ml/retrieval_lab
+    volumes:
+      - ./ml:/workspace/ml
+      - hf_cache:/home/lab/.cache/huggingface
+
 volumes:
   pgdata:
+  hf_cache:
