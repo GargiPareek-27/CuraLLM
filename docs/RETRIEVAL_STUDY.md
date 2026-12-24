@@ -50,3 +50,11 @@ A system replaces the current `/api/v1/search` behaviour only if its paired nDCG
 ## Environment
 
 Embedding and reranking experiments run in a separate Docker image (`ml/retrieval_lab/`, opt-in compose profile `lab`), not in the API image. Vectors are cached by model revision, corpus version and chunk content hash, and are not committed.
+
+## Selection among qualifying systems (added 2026-12-24, before the round-3 judgments)
+
+Added after preliminary tables were printed (the evaluation tool prints every split, including test) and before any round-3 judgment was made. No choice was made from those tables.
+
+- Systems that meet the adoption rule above are compared on the dev split only. The best is the one with the highest mean dev nDCG@10.
+- A more complex system replaces a simpler qualifying one only if their paired dev nDCG@10 difference has an interval entirely above zero. Otherwise the simpler system stays. Complexity, simplest first: bm25, dense_bge, dense_medcpt, hybrid_bge, hybrid_medcpt, then any reranker.
+- The first-stage system whose top 50 the reranker reorders is the one with the highest mean dev nDCG@10 after round 3.

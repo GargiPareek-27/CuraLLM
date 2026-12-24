@@ -1,0 +1,38 @@
+{
+  "config": {
+    "judgments": 617,
+    "n_boot": 2000,
+    "queries": 60,
+    "runs": [
+      "fts_and",
+      "fts_or",
+      "bm25",
+      "dense_bge",
+      "dense_medcpt",
+      "hybrid_bge",
+      "hybrid_medcpt"
+    ]
+  },
+  "config_sha256": "c8ce5ecfa88af7eb54afe02df846a5bcebce3a72262b8a6fb1451ac528eabf6d",
+  "created_utc": "2026-12-24T07:52:39+00:00",
+  "dataset_versions": {
+    "bm25": "2026-11-12",
+    "dense_bge": "2026-11-12",
+    "dense_medcpt": "2026-11-12",
+    "fts_and": "2026-11-12",
+    "fts_or": "2026-11-12",
+    "hybrid_bge": "2026-11-12",
+    "hybrid_medcpt": "2026-11-12"
+  },
+  "git": {
+    "commit": "17b8ea32647ff12d9243f2dbeb4e68e703cc71f3",
+    "uncommitted_changes": true
+  },
+  "name": "retrieval-evaluation",
+  "notes": null,
+  "packages": {},
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "schema_version": 1,
+  "seed": 0
+}
