@@ -58,3 +58,12 @@ Added after preliminary tables were printed (the evaluation tool prints every sp
 - Systems that meet the adoption rule above are compared on the dev split only. The best is the one with the highest mean dev nDCG@10.
 - A more complex system replaces a simpler qualifying one only if their paired dev nDCG@10 difference has an interval entirely above zero. Otherwise the simpler system stays. Complexity, simplest first: bm25, dense_bge, dense_medcpt, hybrid_bge, hybrid_medcpt, then any reranker.
 - The first-stage system whose top 50 the reranker reorders is the one with the highest mean dev nDCG@10 after round 3.
+
+## Reranker (registered 2026-12-25, before any reranker result)
+
+- Model: `cross-encoder/ms-marco-MiniLM-L-6-v2`, run as published, maximum input 512 tokens (longer passages are cut), CPU, no tuning. One reranker only.
+- First stage: `hybrid_bge` (selected by the dev-split rule above), top 50 documents per question.
+- Input: every chunk of each candidate document, as the question plus the chunk's heading and text. A document's score is the highest score among its chunks. Ties keep the first-stage order. Output: the top 10.
+- Latency: the first-stage latency plus the cross-encoder time, measured on the same laptop.
+- Judging: one round for the new system only (its top 3 per question, at most 3 pairs per question group, pairs already judged skipped). The final table then reports all systems together, test split once.
+- The adoption rule and the selection rule above apply to the reranker unchanged.
