@@ -1,4 +1,4 @@
-"""The two embedding models of the study. Heavy imports happen inside the classes, so the rest of the
+"""The models of the study: two embedding models and one cross-encoder. Heavy imports happen inside the classes, so the rest of the
 lab (and its tests) never needs torch."""
 from importlib import metadata
 from pathlib import Path
@@ -83,4 +83,44 @@ class MedCpt:
         return self._embed(self.article_tokenizer, self.article_model, [[h, b] for h, b in pairs], 512)
 
 
+class MiniLmCrossEncoder:
+    """cross-encoder/ms-marco-MiniLM-L-6-v2: one relevance score for each (question, passage) pair.
+
+    Plain transformers, no sentence-transformers wrapper. Passages longer than max_length tokens are cut.
+    """
+
+    name = "ms-marco-MiniLM-L-6-v2"
+    hf_id = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    max_length = 512
+
+    def __init__(self):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+        self._torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(self.hf_id)
+        self.model = AutoModelForSequenceClassification.from_pretrained(self.hf_id).eval()
+        self.revision = _snapshot_revision(self.hf_id)
+
+    def score(self, pairs, batch_size=32):
+        scores = []
+        with self._torch.no_grad():
+            for start in range(0, len(pairs), batch_size):
+                batch = pairs[start:start + batch_size]
+                encoded = self.tokenizer(
+                    [query for query, _ in batch],
+                    [passage for _, passage in batch],
+                    truncation="only_second",
+                    padding=True,
+                    max_length=self.max_length,
+                    return_tensors="pt",
+                )
+                logits = self.model(**encoded).logits
+                if logits.shape[1] != 1:
+                    raise ValueError("expected a single relevance logit per pair")
+                scores.extend(float(value) for value in logits[:, 0])
+        return scores
+
+
 ENCODERS = {"dense_bge": BgeSmall, "dense_medcpt": MedCpt}
+SCORERS = {"rerank_minilm": MiniLmCrossEncoder}
